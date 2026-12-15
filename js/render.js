@@ -57,14 +57,6 @@ const THEMES = {
 };
 
 /* ---------------- Hintergründe ---------------- */
-function drawBackground(c, theme, cam, t) {
-  const th = THEMES[theme];
-  const g = c.createLinearGradient(0, 0, 0, VH);
-  g.addColorStop(0, th.sky[0]); g.addColorStop(1, th.sky[1]);
-  c.fillStyle = g; c.fillRect(0, 0, VW, VH);
-  ({ dino: bgDino, city: bgCity, space: bgSpace, ice: bgIce, sea: bgSea, robo: bgRobo, knight: bgKnight, lab: bgLab, police: bgPolice }[theme] || bgSpace)(c, cam, t);
-}
-
 function hills(c, cam, p, base, amp, col, f1, f2) {
   c.fillStyle = col; c.beginPath(); c.moveTo(0, VH);
   for (let x = 0; x <= VW + 20; x += 20) {
@@ -72,99 +64,6 @@ function hills(c, cam, p, base, amp, col, f1, f2) {
     c.lineTo(x, base + Math.sin(wx * f1) * amp + Math.sin(wx * f2 + 1.3) * amp * 0.5);
   }
   c.lineTo(VW, VH); c.closePath(); c.fill();
-}
-
-function bgDino(c, cam, t) {
-  circle(c, 820, 90, 46, '#fff6b0'); circle(c, 820, 90, 36, '#ffe066');
-  // Wolken
-  for (let i = -1; i < 6; i++) {
-    const seg = 380, off = (cam * 0.08 + t * 6) % seg;
-    const x = i * seg - off + hash(i + Math.floor((cam * 0.08 + t * 6) / seg)) * 120;
-    const y = 60 + hash(i * 3.1 + Math.floor((cam * 0.08 + t * 6) / seg)) * 80;
-    c.fillStyle = 'rgba(255,255,255,0.9)';
-    ellipse(c, x, y, 50, 18); c.fill(); ellipse(c, x + 30, y - 10, 34, 20); c.fill(); ellipse(c, x - 28, y - 4, 28, 14); c.fill();
-  }
-  // Vulkane
-  const vs = 900, vo = cam * 0.15;
-  for (let i = Math.floor(vo / vs) - 1; i < Math.floor(vo / vs) + 3; i++) {
-    const x = i * vs - vo + 200 + hash(i) * 300, h = 220 + hash(i + 7) * 80;
-    c.fillStyle = '#7d6a8c';
-    c.beginPath(); c.moveTo(x - 230, 430); c.lineTo(x - 40, 430 - h); c.lineTo(x + 40, 430 - h); c.lineTo(x + 230, 430); c.fill();
-    c.fillStyle = '#ff7043'; c.beginPath(); c.moveTo(x - 40, 430 - h); c.lineTo(x + 40, 430 - h); c.lineTo(x + 25, 430 - h + 22); c.lineTo(x - 10, 430 - h + 40); c.lineTo(x - 28, 430 - h + 18); c.fill();
-    for (let k = 0; k < 4; k++) {
-      const pt = (t * 0.25 + k / 4) % 1;
-      c.fillStyle = `rgba(120,110,120,${0.5 * (1 - pt)})`;
-      circle(c, x + Math.sin(pt * 5 + k) * 15, 430 - h - 15 - pt * 120, 14 + pt * 26); c.fill();
-    }
-  }
-  hills(c, cam, 0.3, 420, 30, '#7fc95a', 0.004, 0.011);
-  // Palmen
-  const ps = 260, po = cam * 0.55;
-  for (let i = Math.floor(po / ps) - 1; i < Math.floor(po / ps) + 5; i++) {
-    if (hash(i * 1.7) < 0.35) continue;
-    const x = i * ps - po + hash(i) * 120, by = 470, h = 110 + hash(i + 2) * 60;
-    c.strokeStyle = '#8d6e47'; c.lineWidth = 9; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x, by); c.quadraticCurveTo(x + 15, by - h / 2, x + 6, by - h); c.stroke();
-    c.fillStyle = '#3f9a28';
-    for (let k = 0; k < 5; k++) {
-      const a = -Math.PI / 2 + (k - 2) * 0.62 + Math.sin(t * 1.5 + i) * 0.05;
-      c.save(); c.translate(x + 6, by - h); c.rotate(a);
-      ellipse(c, 0, -28, 9, 32); c.fill(); c.restore();
-    }
-  }
-  hills(c, cam, 0.5, 470, 18, '#5aa83f', 0.006, 0.017);
-}
-
-function bgCity(c, cam, t) {
-  circle(c, 200, 150, 60, 'rgba(255,240,180,0.85)');
-  const layer = (p, seg, base, col, win, seed) => {
-    const off = cam * p;
-    for (let i = Math.floor(off / seg) - 1; i < Math.floor(off / seg) + Math.ceil(VW / seg) + 2; i++) {
-      const x = i * seg - off, h = 120 + hash(i * 1.3 + seed) * 200, w = seg - 8;
-      c.fillStyle = col; c.fillRect(x, base - h, w, h + 200);
-      if (hash(i + seed) > 0.6) { c.fillRect(x + w / 2 - 3, base - h - 30, 6, 30); }
-      if (win) {
-        for (let wy = base - h + 16; wy < base - 10; wy += 26)
-          for (let wx = x + 10; wx < x + w - 14; wx += 20)
-            if (hash(wx * 0.37 + wy * 1.91 + seed) > 0.5) { c.fillStyle = win; c.fillRect(wx, wy, 9, 13); }
-      }
-    }
-  };
-  layer(0.15, 110, 420, '#c66a6a', null, 1);
-  layer(0.3, 140, 450, '#8d4a5a', 'rgba(255,230,140,0.75)', 5);
-  // Rauchsäulen in der Ferne
-  for (let k = 0; k < 2; k++) {
-    const x = ((k * 600 + 300 - cam * 0.3) % 1200 + 1200) % 1200 - 100;
-    for (let j = 0; j < 6; j++) {
-      const pt = (t * 0.2 + j / 6) % 1;
-      c.fillStyle = `rgba(90,80,90,${0.35 * (1 - pt)})`;
-      circle(c, x + Math.sin(pt * 4 + j) * 20 + pt * 60, 330 - pt * 260, 18 + pt * 40); c.fill();
-    }
-  }
-  layer(0.5, 180, 490, '#5a3550', 'rgba(255,210,100,0.9)', 9);
-}
-
-function bgSpace(c, cam, t) {
-  // Sterne
-  for (let i = 0; i < 140; i++) {
-    const x = ((hash(i) * 2400 - cam * (0.03 + hash(i + 9) * 0.05)) % 2400 + 2400) % 2400 * 0.4;
-    const y = hash(i + 50) * VH;
-    const tw = 0.5 + 0.5 * Math.sin(t * 2 + i);
-    c.fillStyle = `rgba(255,255,255,${0.3 + tw * 0.7})`;
-    c.fillRect(x, y, hash(i + 3) > 0.9 ? 3 : 2, hash(i + 3) > 0.9 ? 3 : 2);
-  }
-  // Nebel
-  c.fillStyle = 'rgba(160,80,200,0.12)'; ellipse(c, 300 - (cam * 0.05) % 1400 + 400, 200, 260, 90); c.fill();
-  // Planeten
-  const px = 760 - (cam * 0.08) % 1800 + (cam * 0.08 > 900 ? 1800 : 0);
-  circle(c, px, 140, 60, '#f0a35e'); circle(c, px - 15, 125, 60, 'rgba(255,255,255,0.12)');
-  c.strokeStyle = '#ffd59a'; c.lineWidth = 6; ellipse(c, px, 140, 95, 18, null, -0.3); c.stroke();
-  const ex = 160 - (cam * 0.04) % 2000 + (cam * 0.04 > 1000 ? 2000 : 0);
-  circle(c, ex, 90, 38, '#2e7bd6'); c.fillStyle = '#4caf50';
-  ellipse(c, ex - 10, 82, 14, 10); c.fill(); ellipse(c, ex + 14, 100, 10, 7); c.fill();
-  // Mondberge
-  hills(c, cam, 0.25, 440, 26, '#3b2d6b', 0.005, 0.013);
-  hills(c, cam, 0.45, 480, 16, '#4c3c85', 0.008, 0.019);
 }
 
 /* ---------------- Kacheln ---------------- */
@@ -182,6 +81,7 @@ function drawTiles(c, lvl, cam, t) {
     for (let tx = x0; tx <= x1; tx++) {
       const ch = lvl.grid[ty][tx];
       if (ch === '.') continue;
+      if(lvl.id==='5-2' && ty<12 && tx>=58 && tx<=74 && (ch==='G'||ch==='B')) continue;
       let x = tx * T - cam, y = ty * T;
       const bump = lvl.bumps[tx + ',' + ty];
       if (bump) y -= Math.sin(Math.min(1, bump / 0.18) * Math.PI) * 10;
@@ -306,7 +206,7 @@ function drawLava(c, x, y, t, tx, theme) {
 
 function drawGate(c, theme, x, y, t, ty) {
   const col = { dino: '#6d5a4b', city: '#555c6b', space: '#3d2f7a', ice: '#5fa8d3', sea: '#3b5b6b', robo: '#4a5568', knight: '#6d6875', lab: '#90a4ae', police: '#37474f' }[theme];
-  c.fillStyle = col; c.fillRect(x, y, T, T);
+  c.fillStyle = col||'#314066'; c.fillRect(x, y, T, T);
   c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(x + 6, y, 6, T); c.fillRect(x + 28, y, 6, T);
   const glow = 0.5 + 0.5 * Math.sin(t * 4 + ty);
   c.fillStyle = theme === 'space' ? `rgba(120,220,255,${glow})` : `rgba(255,190,60,${glow})`;
@@ -358,7 +258,7 @@ function drawNoah(c, cx, by, o) {
   // Kopf
   circle(c, 2, -40, 11, skin);
   c.fillStyle = '#6b3e1e'; c.beginPath(); c.arc(1, -42, 11.5, Math.PI * 0.95, Math.PI * 1.9); c.lineTo(1, -42); c.fill();
-  eye(c, 7, -41, 3.2, 1);
+  if((t%3.7)>3.56){c.fillStyle='#65343c';c.fillRect(4,-41,6,2)}else eye(c, 7, -41, 3.2, 1);
   circle(c, 4, -35.5, 2.4, 'rgba(255,120,120,0.45)');
   c.strokeStyle = '#7a3b1e'; c.lineWidth = 1.8; c.beginPath(); c.arc(7.5, -36.5, 3, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
 
@@ -398,6 +298,7 @@ function drawNoah(c, cx, by, o) {
   } else {
     arm(4, -27, air ? -2.5 : -swing * 0.9);
   }
+  costume(c,of,t);
   if (of.sparkle) {
     for (let i = 0; i < 3; i++) {
       const a = t * 2 + i * 2.1, r = 22;
@@ -773,7 +674,7 @@ function drawHUD(c, G) {
     drawPowerIcon(c, p.power, 152, 30, 0.9);
   }
   // Münzen
-  const mx = p.power !== 'none' ? 190 : 140;
+  const mx = p.power !== 'none' || G.lvl.id === '11-3' ? 190 : 140;
   c.fillStyle = 'rgba(0,0,0,0.25)'; rr(c, mx, 10, 96, 40, 12); c.fill();
   drawCoin(c, mx + 22, 30, 0);
   c.font = 'bold 24px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif'; c.textAlign = 'left';

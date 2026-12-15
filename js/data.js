@@ -101,14 +101,14 @@ class LevelBuilder {
 }
 
 /* ---------- Die Level ---------- */
-const LEVELS = [
+const CLASSIC = [
   /* ================= WELT 1: DINO-TAL ================= */
   {
     id: '1-1', world: 0, name: 'Willkommen im Dino-Tal', w: 175,
     build(L) {
       L.ground(0, 24);
       L.sign(3, 11, 'Hallo {name}! {move}');
-      L.coins(6, 10, 4);
+      L.coins(6, 11, 4);
       L.sign(10, 11, '{jump} Stoß von unten gegen die goldenen Kisten!');
       L.blocks(12, 8, 'bqbhb');
       L.walker(21, 11);
@@ -131,7 +131,7 @@ const LEVELS = [
       L.spiky(93, 11);
       L.stairs(100, 4); L.rect(104, 8, 1, 4);
       L.ground(108, 135);
-      L.blocks(112, 9, 'bbwbb');
+      L.check(109, 11); L.blocks(112, 9, 'bbwbb');
       L.walker(118, 11); L.walker(121, 11);
       L.blocks(122, 9, 'gg');
       L.plat(125, 6, 3); L.star(126, 5);
@@ -178,27 +178,6 @@ const LEVELS = [
       L.walker(156, 11);
       L.stairs(160, 4); L.rect(164, 8, 2, 4);
       L.goal(174, 11);
-    }
-  },
-  {
-    id: '1-3', world: 0, name: 'Der große T-Rex', w: 110, boss: true,
-    build(L) {
-      L.ground(0, 20);
-      L.sign(3, 11, 'Der große T-Rex wartet! Hüpf ihm dreimal auf den Kopf.');
-      L.blocks(7, 9, 'qhq');
-      L.walker(14, 11); L.walker(17, 11);
-      L.lava(21, 23); L.jumper(22);
-      L.ground(24, 45);
-      L.plat(27, 9, 3); L.plat(31, 6, 3); L.star(32, 5);
-      L.flyer(36, 8); L.spiky(40, 11);
-      L.lava(46, 50); L.mplat(47, 10, 2, { dx: 2 });
-      L.ground(51, 110);
-      L.check(53, 11);
-      L.blocks(57, 9, 'brb'); L.star(58, 5);
-      L.walker(62, 11); L.walker(65, 11); L.flyer(68, 7);
-      L.check(72, 11);
-      L.boss(75, 98, 88, 11);
-      L.goal(103, 11);
     }
   },
 
@@ -271,24 +250,6 @@ const LEVELS = [
       L.goal(164, 11);
     }
   },
-  {
-    id: '2-3', world: 1, name: 'Der Feuer-Riese', w: 105, startPower: 'hose', boss: true,
-    build(L) {
-      L.ground(0, 25);
-      L.sign(3, 11, 'Der Feuer-Riese! Spritz ihn nass oder hüpf ihm auf den Kopf.');
-      L.blocks(8, 9, 'brb');
-      L.fire(13, 11); L.walker(18, 11);
-      L.ground(29, 50, 11);
-      L.check(31, 10);
-      L.plat(36, 8, 3); L.fire(37, 7); L.star(38, 7);
-      L.flyer(44, 7); L.spiky(47, 10);
-      L.ground(54, 105);
-      L.check(56, 11);
-      L.blocks(60, 9, 'bqb'); L.star(61, 6);
-      L.boss(66, 89, 79, 11);
-      L.goal(95, 11);
-    }
-  },
 
   /* ================= WELT 3: WELTRAUM ================= */
   {
@@ -350,27 +311,6 @@ const LEVELS = [
       L.stairs(150, 4); L.plat(155, 5, 3); L.star(156, 4);
       L.walker(162, 11); L.spiky(166, 11); L.walker(170, 11);
       L.goal(182, 11);
-    }
-  },
-  {
-    id: '3-3', world: 2, name: 'Das Alien-UFO', w: 105, space: true, boss: true,
-    build(L) {
-      L.ground(0, 25);
-      L.sign(3, 11, 'Das große Alien-UFO! Wenn es runterkommt, hüpf drauf!');
-      L.blocks(8, 8, 'qhq');
-      L.walker(14, 11); L.flyer(20, 7);
-      L.plat(28, 10, 1);
-      L.ground(31, 55);
-      L.check(33, 11);
-      L.plat(38, 7, 3); L.star(39, 5);
-      L.spiky(44, 11); L.walker(48, 11);
-      L.blocks(50, 8, 'bwb');
-      L.mplat(57, 10, 2, { dx: 2 });
-      L.ground(61, 105);
-      L.check(63, 11);
-      L.plat(66, 7, 3); L.star(67, 5);
-      L.boss(70, 93, 81, 4);
-      L.goal(99, 11);
     }
   },
 
@@ -451,27 +391,6 @@ const LEVELS = [
       L.goal(170, 11);
     }
   },
-  {
-    id: '4-3', world: 3, name: 'Der Schnee-Yeti', w: 110, phys: 'ice', boss: true,
-    build(L) {
-      L.ground(0, 22);
-      L.sign(3, 11, 'Der Schnee-Yeti wirft Schneebälle! Hüpf ihm dreimal auf den Kopf.');
-      L.blocks(8, 9, 'qhq');
-      L.walker(15, 11); L.urchin(19, 11);
-      L.lava(23, 26); L.jumper(24);
-      L.ground(27, 48);
-      L.plat(30, 9, 3); L.plat(34, 6, 3); L.star(35, 5);
-      L.flyer(39, 8); L.spiky(44, 11);
-      L.lava(49, 53); L.mplat(49, 10, 2, { dx: 3 });
-      L.ground(54, 110);
-      L.check(56, 11);
-      L.blocks(60, 9, 'brb'); L.star(61, 5);
-      L.walker(65, 11); L.walker(68, 11);
-      L.check(72, 11);
-      L.boss(75, 98, 88, 11);
-      L.goal(103, 11);
-    }
-  },
 
   /* ================= WELT 5: TIEFSEE ================= */
   {
@@ -538,25 +457,6 @@ const LEVELS = [
       L.blocks(155, 8, 'qqq');
       L.rect(160, 4, 1, 8); L.rect(164, 4, 1, 8); L.star(162, 10);
       L.goal(170, 11);
-    }
-  },
-  {
-    id: '5-3', world: 4, name: 'Die Riesen-Krake', w: 110, phys: 'water', boss: true,
-    build(L) {
-      L.ground(0, 110);
-      L.sign(3, 11, 'Die Riesen-Krake spritzt Tinte! Schwimm über sie und hüpf ihr auf den Kopf.');
-      L.blocks(8, 8, 'qhq');
-      L.jelly(14, 6); L.walker(18, 11);
-      L.rect(22, 5, 2, 7); L.star(22, 3);
-      L.flyer(27, 6); L.urchin(31, 11); L.jelly(35, 4); L.jelly(39, 8);
-      L.rect(44, 0, 2, 8);
-      L.check(48, 11);
-      L.blocks(52, 8, 'brb');
-      L.rect(57, 5, 1, 7); L.rect(61, 5, 1, 7); L.star(59, 10);
-      L.flyer(65, 5); L.walker(68, 11);
-      L.check(72, 11);
-      L.boss(75, 98, 88, 6);
-      L.goal(102, 11);
     }
   },
 
@@ -629,26 +529,6 @@ const LEVELS = [
       L.goal(177, 11);
     }
   },
-  {
-    id: '6-3', world: 5, name: 'Der Mega-Roboter', w: 110, boss: true,
-    build(L) {
-      L.ground(0, 22);
-      L.sign(3, 11, 'Der Mega-Roboter schießt Blitze! Spring drüber und hüpf ihm viermal auf den Kopf.');
-      L.blocks(8, 9, 'qhq');
-      L.walker(15, 11); L.laser(19, 2, 11, 0);
-      L.ground(26, 48);
-      L.conv(29, 38, 12, -1); L.flyer(34, 7);
-      L.plat(40, 9, 3); L.plat(44, 6, 3); L.star(45, 5);
-      L.mplat(49, 10, 2, { dx: 2 });
-      L.ground(53, 110);
-      L.check(55, 11);
-      L.blocks(59, 9, 'brb'); L.star(60, 5);
-      L.spiky(64, 11); L.urchin(68, 11);
-      L.check(72, 11);
-      L.boss(75, 98, 88, 11);
-      L.goal(103, 11);
-    }
-  },
 
   /* ================= WELT 7: RITTERBURG ================= */
   {
@@ -718,64 +598,8 @@ const LEVELS = [
       L.goal(166, 11);
     }
   },
-  {
-    id: '7-3', world: 6, name: 'Der Feuer-Drache', w: 110, boss: true,
-    build(L) {
-      L.ground(0, 20);
-      L.sign(3, 11, 'Der Feuer-Drache speit Feuer! Spring drüber und hüpf ihm auf den Kopf. Das Schwert hilft auch!');
-      L.blocks(7, 9, 'qwq');
-      L.walker(14, 11); L.spiky(17, 11);
-      L.lava(21, 23);
-      L.ground(24, 45);
-      L.plat(27, 9, 3); L.plat(31, 6, 3); L.star(32, 5);
-      L.flyer(36, 8); L.urchin(40, 11);
-      L.lava(46, 50); L.mplat(47, 10, 2, { dx: 2 });
-      L.ground(51, 110);
-      L.check(53, 11);
-      L.blocks(57, 9, 'brb'); L.star(58, 5);
-      L.walker(62, 11); L.walker(65, 11); L.flyer(68, 7);
-      L.check(72, 11);
-      L.boss(75, 98, 88, 11);
-      L.goal(103, 11);
-    }
-  },
 
   /* ================= WELT 8: CHEMIELABOR ================= */
-  {
-    id: '8-1', world: 7, name: 'Im Chemielabor', w: 180,
-    build(L) {
-      L.ground(0, 15);
-      L.sign(3, 11, 'Achtung, grüne Säure! Nicht hineinfallen. Mit der Schaumspritze machst du Schleim-Kleckse unschädlich.');
-      L.blocks(8, 9, 'bwb');
-      L.lava(16, 18); L.jumper(17);
-      L.ground(19, 30);
-      L.walker(25, 11);
-      L.lava(31, 34); L.jumper(32); L.coinArc(30, 8, 6);
-      L.ground(35, 50);
-      L.blocks(39, 9, 'qhq');
-      L.flyer(45, 8); L.walker(48, 11);
-      L.lava(51, 60); L.mplat(52, 10, 3, { dx: 5 }); L.star(56, 7);
-      L.ground(61, 80);
-      L.check(63, 11);
-      L.rect(68, 10, 6, 2); L.walker(70, 9);
-      L.spiky(77, 11);
-      L.lava(81, 83); L.jumper(82);
-      L.ground(84, 100);
-      L.spring(88, 11); L.plat(86, 4, 6); L.coins(86, 3, 5); L.star(91, 3);
-      L.flyer(95, 8);
-      L.lava(101, 105); L.rect(103, 10, 1, 4);
-      L.ground(106, 130);
-      L.urchin(110, 11); L.blocks(113, 9, 'bbqbb'); L.coins(113, 8, 5);
-      L.walker(118, 11); L.spiky(123, 11);
-      L.check(128, 11);
-      L.lava(131, 145); L.mplat(132, 10, 3, { dx: 4 }); L.mplat(139, 9, 3, { dx: 3, speed: 60 });
-      L.ground(146, 180);
-      L.blocks(150, 9, 'bbb'); L.star(152, 6);
-      L.walker(156, 11);
-      L.stairs(160, 4); L.rect(164, 8, 2, 4);
-      L.goal(172, 11);
-    }
-  },
   {
     id: '8-2', world: 7, name: 'Tropfende Kolben', w: 175,
     build(L) {
@@ -810,117 +634,10 @@ const LEVELS = [
       L.goal(165, 11);
     }
   },
-  {
-    id: '8-3', world: 7, name: 'Professor Blubb', w: 105, boss: true,
-    build(L) {
-      L.ground(0, 25);
-      L.sign(3, 11, 'Professor Blubb wirft mit Säure-Kolben! Hüpf ihm dreimal auf den Kopf. Schaum löscht die Kolben.');
-      L.blocks(8, 9, 'bwb');
-      L.urchin(13, 11); L.walker(18, 11);
-      L.lava(26, 28); L.jumper(27);
-      L.ground(29, 50, 11);
-      L.check(31, 10);
-      L.plat(36, 8, 3); L.star(37, 7);
-      L.flyer(44, 7); L.spiky(47, 10);
-      L.lava(51, 53);
-      L.ground(54, 105);
-      L.check(56, 11);
-      L.blocks(60, 9, 'bqb'); L.star(61, 6);
-      L.boss(66, 89, 79, 11);
-      L.goal(95, 11);
-    }
-  },
 
   /* ================= WELT 9: POLIZEI-EINSATZ ================= */
-  {
-    id: '9-1', world: 8, name: 'Gauner in der Stadt', w: 175,
-    build(L) {
-      L.ground(0, 22);
-      L.sign(3, 11, 'Polizei-Einsatz! Gauner haben Juwelen gestohlen. Hüpf ihnen auf den Kopf oder nimm das Fangnetz: {spray}!');
-      L.blocks(9, 9, 'bwb');
-      L.walker(15, 11); L.walker(19, 11);
-      L.coinArc(22, 9, 5);
-      L.ground(26, 45, 11);
-      L.walker(30, 10); L.urchin(35, 10);
-      L.plat(39, 8, 4); L.star(41, 7);
-      L.flyer(43, 6);
-      L.ground(49, 70);
-      L.check(51, 11);
-      L.spring(56, 11); L.plat(54, 4, 5); L.coins(54, 3, 5);
-      L.spiky(62, 11); L.walker(66, 11);
-      L.ground(74, 95, 10);
-      L.blocks(78, 6, 'qrq');
-      L.walker(82, 9); L.urchin(86, 9); L.spiky(90, 9);
-      L.ground(99, 125);
-      L.check(101, 11);
-      L.blocks(105, 10, 'g'); L.plat(107, 7, 4); L.star(109, 6);
-      L.flyer(115, 7);
-      L.walker(118, 11); L.walker(121, 11);
-      L.ground(129, 175);
-      L.stairs(138, 4); L.rect(142, 8, 4, 4); L.star(144, 6);
-      L.walker(150, 11); L.spiky(155, 11);
-      L.goal(165, 11);
-    }
-  },
-  {
-    id: '9-2', world: 8, name: 'Das Juwelen-Museum', w: 185,
-    build(L) {
-      L.ground(0, 20);
-      L.sign(3, 11, 'Im Museum sind Alarm-Laser! Warte, bis der rote Strahl aus ist, dann lauf schnell durch.');
-      L.blocks(8, 9, 'qwq');
-      L.walker(13, 11);
-      L.laser(17, 2, 11, 0);
-      L.mplat(22, 10, 3, { dx: 2 }); L.mplat(27, 9, 2, { dy: -3 });
-      L.ground(31, 50);
-      L.conv(34, 43, 12, 1); L.flyer(40, 5);
-      L.plat(36, 8, 3); L.star(37, 7);
-      L.urchin(47, 11);
-      L.ground(54, 80);
-      L.check(56, 11);
-      L.rect(60, 0, 14, 9);
-      L.laser(63, 9, 11, 0); L.laser(67, 9, 11, 1.0); L.laser(71, 9, 11, 2.0);
-      L.coins(61, 11, 2); L.coins(64, 11, 3); L.coins(68, 11, 3);
-      L.spiky(77, 11);
-      L.mplat(81, 10, 2, { dx: 2 });
-      L.ground(85, 110);
-      L.check(87, 11);
-      L.blocks(91, 9, 'bqrqb');
-      L.walker(95, 11); L.walker(99, 11); L.flyer(103, 6);
-      L.spring(108, 11);
-      L.ground(111, 121, 6);
-      L.laser(115, 2, 5, 0.5); L.star(119, 5);
-      L.ground(122, 140);
-      L.urchin(127, 11); L.conv(129, 138, 12, -1); L.flyer(134, 8);
-      L.plat(142, 10, 2); L.mplat(145, 9, 2, { dy: 2 }); L.plat(148, 10, 2);
-      L.ground(151, 185);
-      L.check(153, 11);
-      L.laser(158, 2, 11, 0); L.walker(162, 11);
-      L.stairs(165, 3); L.plat(169, 6, 3); L.star(170, 5);
-      L.goal(177, 11);
-    }
-  },
-  {
-    id: '9-3', world: 8, name: 'Der Meister-Räuber', w: 110, boss: true,
-    build(L) {
-      L.ground(0, 22);
-      L.sign(3, 11, 'Der Meister-Räuber wirft mit Geldsäcken! Spring drüber und hüpf ihm viermal auf den Kopf.');
-      L.blocks(8, 9, 'qwq');
-      L.walker(15, 11); L.laser(19, 2, 11, 0);
-      L.ground(26, 48);
-      L.conv(29, 38, 12, -1); L.flyer(34, 7);
-      L.plat(40, 9, 3); L.plat(44, 6, 3); L.star(45, 5);
-      L.mplat(49, 10, 2, { dx: 2 });
-      L.ground(53, 110);
-      L.check(55, 11);
-      L.blocks(59, 9, 'brb'); L.star(60, 5);
-      L.spiky(64, 11); L.urchin(68, 11);
-      L.check(72, 11);
-      L.boss(75, 98, 88, 11);
-      L.goal(103, 11);
-    }
-  },
 ];
-const LEVEL_IDS = LEVELS.map(l => l.id);
+
 
 function buildLevel(def) {
   const L = new LevelBuilder(def.w);

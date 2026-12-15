@@ -11,98 +11,6 @@ Object.assign(THEMES, {
   police: { sky: ['#0b1440', '#283f7a'], dirt: '#454b57', dirtDark: '#31363f', top: '#b0b6c0', topDark: '#8a919c', brick: '#5d4e7a', brickLine: '#3e325a' },
 });
 
-/* ---------------- Hintergründe ---------------- */
-function bgKnight(c, cam, t) {
-  circle(c, 820, 90, 40, '#fff8d6');
-  // Burgen in der Ferne
-  const bs = 700, bo = cam * 0.15;
-  for (let i = Math.floor(bo / bs) - 1; i < Math.floor(bo / bs) + 3; i++) {
-    const x = i * bs - bo + 120 + hash(i) * 200, by = 420;
-    c.fillStyle = '#b3a9c9';
-    c.fillRect(x, by - 120, 180, 120);
-    for (const tx of [x - 30, x + 180]) {
-      c.fillRect(tx, by - 180, 50, 180);
-      tri(c, tx - 8, by - 180, tx + 25, by - 230, tx + 58, by - 180, '#8e7cc3');
-      c.fillStyle = '#e53935'; c.fillRect(tx + 24, by - 262, 2, 34);
-      c.beginPath(); c.moveTo(tx + 26, by - 262); c.lineTo(tx + 46 + Math.sin(t * 3 + i) * 3, by - 254); c.lineTo(tx + 26, by - 246); c.fill();
-      c.fillStyle = '#b3a9c9';
-    }
-    for (let k = 0; k < 6; k++) c.fillRect(x + k * 32, by - 134, 18, 14);
-    c.fillStyle = '#6f6596'; c.beginPath(); c.arc(x + 90, by, 26, Math.PI, 0); c.fill();
-  }
-  hills(c, cam, 0.3, 425, 26, '#8fd16a', 0.004, 0.012);
-  // Bäume und Fahnen
-  const ps = 240, po = cam * 0.5;
-  for (let i = Math.floor(po / ps) - 1; i < Math.floor(po / ps) + 6; i++) {
-    const x = i * ps - po + hash(i) * 90, by = 478;
-    if (hash(i * 2.3) > 0.5) {
-      c.fillStyle = '#6d4c41'; c.fillRect(x - 5, by - 50, 10, 50);
-      circle(c, x, by - 64, 28, '#43a047'); circle(c, x - 18, by - 50, 18, '#4caf50'); circle(c, x + 18, by - 52, 20, '#388e3c');
-    } else {
-      c.fillStyle = '#795548'; c.fillRect(x, by - 90, 4, 90);
-      const col = ['#e53935', '#1e88e5', '#fdd835', '#8e24aa'][i & 3];
-      c.fillStyle = col; c.beginPath(); c.moveTo(x + 4, by - 88);
-      c.lineTo(x + 34, by - 84 + Math.sin(t * 4 + i) * 3); c.lineTo(x + 4, by - 66); c.fill();
-    }
-  }
-  hills(c, cam, 0.5, 482, 12, '#6cbf45', 0.007, 0.018);
-}
-
-function bgLab(c, cam, t) {
-  const o = (cam * 0.2) % 40;
-  c.strokeStyle = 'rgba(0,105,92,0.08)'; c.lineWidth = 2;
-  for (let x = -o; x < VW; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, VH); c.stroke(); }
-  for (let y = 0; y < VH; y += 40) { c.beginPath(); c.moveTo(0, y); c.lineTo(VW, y); c.stroke(); }
-  const ss = 300, so = cam * 0.3;
-  for (let i = Math.floor(so / ss) - 1; i < Math.floor(so / ss) + 5; i++) {
-    const x = i * ss - so;
-    // Regal mit Flaschen
-    c.fillStyle = '#90a4ae'; c.fillRect(x + 20, 190, 200, 8); c.fillRect(x + 20, 290, 200, 8);
-    for (let k = 0; k < 5; k++) {
-      const fx = x + 40 + k * 38, col = ['#ff4081', '#69f0ae', '#40c4ff', '#ffd740', '#b388ff'][(i * 3 + k) & 4 ? (k % 5) : ((k + 2) % 5)];
-      const shelf = k % 2 ? 190 : 290;
-      c.fillStyle = 'rgba(255,255,255,0.75)'; c.beginPath(); c.arc(fx, shelf - 14, 12, 0, Math.PI * 2); c.fill(); c.fillRect(fx - 4, shelf - 40, 8, 18);
-      c.fillStyle = col; c.beginPath(); c.arc(fx, shelf - 12, 10, 0, Math.PI); c.fill();
-      const bp = (t * 0.8 + k * 0.3 + i) % 1;
-      circle(c, fx + Math.sin(bp * 6) * 3, shelf - 20 - bp * 30, 2.5, col);
-    }
-    // große Röhre
-    if (hash(i) > 0.4) {
-      const tx = x + 250, col = hash(i + 1) > 0.5 ? 'rgba(105,240,174,0.55)' : 'rgba(64,196,255,0.5)';
-      c.fillStyle = 'rgba(255,255,255,0.6)'; rr(c, tx, 120, 40, 330, 18); c.fill();
-      c.fillStyle = col; rr(c, tx + 4, 220, 32, 226, 14); c.fill();
-      for (let b = 0; b < 4; b++) { const bp = (t * 0.6 + b / 4 + i) % 1; circle(c, tx + 20 + Math.sin(bp * 9) * 6, 440 - bp * 220, 4, 'rgba(255,255,255,0.8)'); }
-      c.fillStyle = '#78909c'; c.fillRect(tx - 4, 112, 48, 12); c.fillRect(tx - 4, 444, 48, 12);
-    }
-  }
-  c.fillStyle = '#cfd8dc'; c.fillRect(0, 470, VW, 90);
-}
-
-function bgPolice(c, cam, t) {
-  circle(c, 800, 90, 34, '#fffde7'); circle(c, 812, 82, 30, '#1a2a63');
-  for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(255,255,255,${0.3 + 0.5 * Math.abs(Math.sin(t + i))})`; c.fillRect(((hash(i) * 2000 - cam * 0.05) % VW + VW) % VW, hash(i + 9) * 260, 2, 2); }
-  // Suchscheinwerfer
-  for (let k = 0; k < 2; k++) {
-    const bx = ((k * 520 + 200 - cam * 0.2) % 1200 + 1200) % 1200 - 120, a = Math.sin(t * 0.6 + k * 2) * 0.5 - Math.PI / 2;
-    c.fillStyle = 'rgba(255,255,200,0.07)'; c.beginPath(); c.moveTo(bx, 470);
-    c.lineTo(bx + Math.cos(a - 0.12) * 700, 470 + Math.sin(a - 0.12) * 700); c.lineTo(bx + Math.cos(a + 0.12) * 700, 470 + Math.sin(a + 0.12) * 700); c.fill();
-  }
-  const layer = (p, seg, base, col, win, seed) => {
-    const off = cam * p;
-    for (let i = Math.floor(off / seg) - 1; i < Math.floor(off / seg) + Math.ceil(VW / seg) + 2; i++) {
-      const x = i * seg - off, h = 110 + hash(i * 1.3 + seed) * 190, w = seg - 8;
-      c.fillStyle = col; c.fillRect(x, base - h, w, h + 200);
-      if (win) for (let wy = base - h + 14; wy < base - 10; wy += 24) for (let wx = x + 9; wx < x + w - 12; wx += 18)
-        if (hash(wx * 0.37 + wy * 1.91 + seed) > 0.62) { c.fillStyle = win; c.fillRect(wx, wy, 8, 12); }
-    }
-  };
-  layer(0.15, 110, 430, '#1e2c5e', null, 2);
-  layer(0.35, 150, 470, '#16224a', 'rgba(255,224,130,0.8)', 7);
-  // Blaulicht-Schimmer am Horizont
-  const on = Math.floor(t * 3) % 2;
-  c.fillStyle = on ? 'rgba(255,40,40,0.10)' : 'rgba(40,120,255,0.12)'; c.fillRect(0, 380, VW, 180);
-}
-
 /* ---------------- Boden und Plattformen ---------------- */
 const _groundExtra = drawGroundExtra;
 drawGroundExtra = function (c, lvl, th, tx, ty, x, y, topOpen) {
@@ -155,7 +63,13 @@ drawPlatExtra = function (c, theme, x, y, w, t) {
 
 const _drawLava = drawLava;
 drawLava = function (c, x, y, t, tx, theme) {
-  if (theme === 'knight') return _drawLava(c, x, y, t, tx, 'ice');
+  if (theme === 'knight'||theme==='pirate') return _drawLava(c, x, y, t, tx, 'ice');
+  if(theme==='candy'){
+    const {rect,oval}=brushes(c);
+    rect(x,y+9,41,31,0,'#743623');
+    oval(x+20,y+10,22,6+Math.sin(t*5+tx)*2,'#ac5934');
+    oval(x+14,y+9,6,2,'#de9157');return;
+  }
   if (theme !== 'lab') return _drawLava(c, x, y, t, tx, theme);
   c.fillStyle = '#2e7d32'; c.fillRect(x, y + 8, T + 0.5, T - 8);
   c.fillStyle = '#76ff03';
@@ -487,135 +401,3 @@ drawBossExtra = function (c, e, t, flash, cx, by) {
     star5(c, -22, -84, 6, 2.6, t * 2, '#4dd0e1');
   } else _bossExtra(c, e, t, flash, cx, by);
 };
-
-/* ---------------- Weltkarte: drei Seiten mit je drei Welten ---------------- */
-const MAP_LAYOUT = [];
-for (let col = 0; col < 3; col++) for (const [dx, y] of [[80, 405], [165, 300], [250, 405]]) MAP_LAYOUT.push([col * 320 + dx, y]);
-const MAP_NODES = LEVELS.map((L, i) => MAP_LAYOUT[i % 9]);
-
-function mapBand3(c, w, x, t) {
-  const y = 0, h = VH;
-  const grads = [['#a5e07a', '#5fae3e'], ['#ffcf8a', '#e8814c'], ['#3a2a78', '#120b33'], ['#cfeeff', '#8fc9ee'], ['#1976b8', '#0b2f5e'],
-    ['#2a3352', '#141a2c'], ['#cbb8f0', '#7e57c2'], ['#e0f2f1', '#80cbc4'], ['#1c2b66', '#0b1440']];
-  const g = c.createLinearGradient(0, y, 0, h);
-  g.addColorStop(0, grads[w][0]); g.addColorStop(1, grads[w][1]);
-  c.fillStyle = g; c.fillRect(x, y, 321, h);
-  c.save(); c.beginPath(); c.rect(x, y, 320, h); c.clip();
-  if (w === 0) {
-    c.fillStyle = '#7d6a8c'; c.beginPath(); c.moveTo(x + 60, 250); c.lineTo(x + 150, 125); c.lineTo(x + 185, 125); c.lineTo(x + 275, 250); c.fill();
-    tri(c, x + 150, 125, x + 185, 125, x + 167, 150, '#ff7043');
-    for (let k = 0; k < 3; k++) { const pt = (t * 0.3 + k / 3) % 1; circle(c, x + 168 + Math.sin(pt * 5) * 10, 115 - pt * 60, 9 + pt * 16, `rgba(110,100,110,${0.5 * (1 - pt)})`); }
-    ellipse(c, x + 160, 520, 200, 70, '#4c9a2f');
-  } else if (w === 1) {
-    for (let i = 0; i < 7; i++) {
-      const bx = x + 8 + i * 44, bh = 80 + hash(i + 3) * 110;
-      c.fillStyle = '#9b4f5a'; c.fillRect(bx, 260 - bh, 38, bh + 400);
-      c.fillStyle = 'rgba(255,230,140,0.8)';
-      for (let wy = 268 - bh; wy < 520; wy += 22) for (let wx = bx + 6; wx < bx + 32; wx += 14) if (hash(wx + wy) > 0.55) c.fillRect(wx, wy, 7, 10);
-    }
-    flame(c, x + 118, 150, 26, 36, t, 2);
-  } else if (w === 2) {
-    for (let i = 0; i < 50; i++) { c.fillStyle = `rgba(255,255,255,${0.4 + 0.6 * Math.abs(Math.sin(t + i))})`; c.fillRect(x + hash(i) * 320, hash(i + 20) * h, 2, 2); }
-    circle(c, x + 250, 150, 34, '#f0a35e'); c.strokeStyle = '#ffd59a'; c.lineWidth = 5; ellipse(c, x + 250, 150, 54, 10, null, -0.3); c.stroke();
-    circle(c, x + 70, 170, 18, '#2e7bd6');
-  } else if (w === 3) {
-    c.fillStyle = '#9cc4e4'; c.beginPath(); c.moveTo(x + 120, 260); c.lineTo(x + 220, 120); c.lineTo(x + 330, 260); c.fill();
-    c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x + 220, 120); c.lineTo(x + 192, 160); c.lineTo(x + 212, 152); c.lineTo(x + 224, 166); c.lineTo(x + 248, 156); c.fill();
-    ellipse(c, x + 160, 530, 220, 80, '#fff');
-    for (let i = 0; i < 24; i++) circle(c, x + hash(i) * 320, (hash(i + 7) * h + t * 25) % h, 2, 'rgba(255,255,255,0.9)');
-  } else if (w === 4) {
-    c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 1.5;
-    for (let i = 0; i < 16; i++) { circle(c, x + hash(i) * 320, h - (hash(i + 5) * h + t * 30) % h, 2 + hash(i) * 3); c.stroke(); }
-    ellipse(c, x + 240, 170, 18, 9, '#ff9800'); tri(c, x + 224, 170, x + 210, 160, x + 210, 180, '#f57c00'); circle(c, x + 248, 168, 2.4, '#222');
-    c.strokeStyle = '#2e9e6b'; c.lineWidth = 7; c.lineCap = 'round';
-    for (let i = 0; i < 5; i++) { const sx = x + 20 + i * 70; c.beginPath(); c.moveTo(sx, h); c.quadraticCurveTo(sx + Math.sin(t * 1.5 + i) * 16, h - 50, sx + Math.sin(t * 1.5 + i + 1) * 12, h - 95); c.stroke(); }
-  } else if (w === 5) {
-    c.strokeStyle = 'rgba(255,255,255,0.06)'; c.lineWidth = 2;
-    for (let k = 0; k < 9; k++) { c.beginPath(); c.moveTo(x + k * 40, 0); c.lineTo(x + k * 40, h); c.stroke(); }
-    for (let k = 0; k < 14; k++) { c.beginPath(); c.moveTo(x, k * 40); c.lineTo(x + 320, k * 40); c.stroke(); }
-    c.save(); c.translate(x + 240, 160); c.rotate(t * 0.6);
-    c.fillStyle = '#718096'; for (let i = 0; i < 8; i++) { c.save(); c.rotate(i * Math.PI / 4); c.fillRect(-7, -36, 14, 16); c.restore(); }
-    circle(c, 0, 0, 24, '#718096'); circle(c, 0, 0, 9, '#2a3352'); c.restore();
-  } else if (w === 6) {
-    const bx = x + 150, by2 = 250;
-    c.fillStyle = '#b3a9c9'; c.fillRect(bx - 60, by2 - 70, 140, 70);
-    for (const tx of [bx - 80, bx + 70]) { c.fillRect(tx, by2 - 120, 36, 120); tri(c, tx - 6, by2 - 120, tx + 18, by2 - 160, tx + 42, by2 - 120, '#7e57c2'); }
-    c.fillStyle = '#6f6596'; c.beginPath(); c.arc(bx + 10, by2, 18, Math.PI, 0); c.fill();
-    ellipse(c, x + 160, 530, 220, 70, '#6cbf45');
-    c.fillStyle = '#e53935'; c.fillRect(bx + 87, by2 - 192, 2, 32); c.beginPath(); c.moveTo(bx + 89, by2 - 192); c.lineTo(bx + 108 + Math.sin(t * 4) * 3, by2 - 184); c.lineTo(bx + 89, by2 - 176); c.fill();
-  } else if (w === 7) {
-    c.strokeStyle = 'rgba(0,105,92,0.12)'; c.lineWidth = 2;
-    for (let k = 0; k < 9; k++) { c.beginPath(); c.moveTo(x + k * 40, 0); c.lineTo(x + k * 40, h); c.stroke(); }
-    for (let k = 0; k < 3; k++) {
-      const fx = x + 70 + k * 90, col = ['#ff4081', '#69f0ae', '#40c4ff'][k];
-      c.fillStyle = 'rgba(255,255,255,0.85)'; c.beginPath(); c.arc(fx, 200, 26, 0, Math.PI * 2); c.fill(); c.fillRect(fx - 8, 146, 16, 34);
-      c.fillStyle = col; c.beginPath(); c.arc(fx, 204, 22, 0, Math.PI); c.fill();
-      for (let b = 0; b < 3; b++) { const bp = (t * 0.7 + b / 3 + k) % 1; circle(c, fx + Math.sin(bp * 8) * 5, 150 - bp * 60, 4 + bp * 3, col); }
-    }
-  } else {
-    for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,255,255,${0.3 + 0.6 * Math.abs(Math.sin(t + i))})`; c.fillRect(x + hash(i) * 320, hash(i + 20) * 260, 2, 2); }
-    for (let i = 0; i < 6; i++) { const bx = x + i * 54, bh = 70 + hash(i + 4) * 110; c.fillStyle = '#16224a'; c.fillRect(bx, 270 - bh, 48, bh + 400);
-      c.fillStyle = 'rgba(255,224,130,0.8)'; for (let wy = 280 - bh; wy < 520; wy += 24) for (let wx = bx + 7; wx < bx + 42; wx += 14) if (hash(wx * 1.3 + wy) > 0.65) c.fillRect(wx, wy, 7, 10); }
-    const on = Math.floor(t * 3) % 2;
-    circle(c, x + 250, 120, 14, on ? '#e53935' : '#1e88e5'); circle(c, x + 250, 120, 26, on ? 'rgba(229,57,53,0.25)' : 'rgba(30,136,229,0.25)');
-  }
-  c.restore();
-}
-
-function drawMap(c, t, save, sel, tokenPos) {
-  const page = Math.floor(sel / 9), pages = Math.ceil(LEVELS.length / 9);
-  for (let col = 0; col < 3; col++) { const w = page * 3 + col; if (w < WORLDS.length) mapBand3(c, w, col * 320, t); }
-  // Weltnamen
-  c.textAlign = 'center';
-  for (let col = 0; col < 3; col++) {
-    const wi = page * 3 + col; if (wi >= WORLDS.length) continue;
-    const w = WORLDS[wi], unlocked = Store.isUnlocked(save, wi * 3);
-    c.font = 'bold 21px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif';
-    const tw = c.measureText(w.name).width + 30;
-    c.fillStyle = 'rgba(0,0,0,0.4)'; rr(c, col * 320 + 160 - tw / 2, 70, tw, 34, 17); c.fill();
-    c.fillStyle = unlocked ? '#fff' : 'rgba(255,255,255,0.5)'; c.fillText(w.name, col * 320 + 160, 94);
-  }
-  const first = page * 9, last = Math.min(LEVELS.length, first + 9) - 1;
-  // Weg
-  c.setLineDash([2, 12]); c.lineCap = 'round'; c.lineWidth = 7;
-  for (let i = first; i < last; i++) {
-    const [x1, y1] = MAP_NODES[i], [x2, y2] = MAP_NODES[i + 1];
-    c.strokeStyle = Store.isUnlocked(save, i + 1) ? '#fff8e1' : 'rgba(255,255,255,0.35)';
-    c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2, Math.min(y1, y2) - 26, x2, y2); c.stroke();
-  }
-  c.setLineDash([]);
-  // Knoten
-  for (let i = first; i <= last; i++) {
-    const [x, y] = MAP_NODES[i], L = LEVELS[i], rec = save && save.levels[L.id];
-    const unlocked = Store.isUnlocked(save, i), theme = WORLDS[L.world].theme;
-    ellipse(c, x, y + 26, 30, 8, 'rgba(0,0,0,0.3)');
-    circle(c, x, y, 28, unlocked ? '#fff' : '#9e9e9e');
-    circle(c, x, y, 23, unlocked ? (rec && rec.done ? '#ffb300' : WORLDS[L.world].color) : '#757575');
-    if (i === sel) { c.strokeStyle = '#fff'; c.lineWidth = 4; circle(c, x, y, 34 + Math.sin(t * 5) * 2); c.stroke(); }
-    c.fillStyle = '#fff'; c.textAlign = 'center';
-    if (!unlocked) {
-      c.fillStyle = '#eee'; rr(c, x - 9, y - 4, 18, 14, 3); c.fill();
-      c.strokeStyle = '#eee'; c.lineWidth = 3.5; c.beginPath(); c.arc(x, y - 5, 6, Math.PI, 0); c.stroke();
-    } else if (L.boss) { c.font = 'bold 15px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif'; c.fillText('BOSS', x, y + 6); }
-    else { c.font = 'bold 18px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif'; c.fillText(L.id, x, y + 7); }
-    if (unlocked) for (let k = 0; k < 3; k++) drawCollectIcon(c, theme, x - 22 + k * 22, y + 44, 0.6, t, !(rec && rec.stars[k]));
-  }
-  if (tokenPos && Math.floor(sel / 9) === page) drawNoah(c, tokenPos[0], tokenPos[1] - 26 - Math.abs(Math.sin(t * 4)) * 6, { outfit: save ? save.outfit : 'feuerwehr', power: 'helmet', facing: 1, t, scale: 1.1 });
-  // Seitenwechsel
-  for (const [ax, dir] of [[26, -1], [VW - 26, 1]]) {
-    const np = page + dir; if (np < 0 || np >= pages) continue;
-    const open = Store.isUnlocked(save, np * 9);
-    circle(c, ax, 300, 24, open ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.4)');
-    c.fillStyle = open ? '#e53935' : '#9e9e9e'; c.font = 'bold 24px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif'; c.textAlign = 'center';
-    c.fillText(dir < 0 ? '◀' : '▶', ax + dir * 1, 308);
-  }
-  // Seitenpunkte
-  for (let pi = 0; pi < pages; pi++) circle(c, VW / 2 - (pages - 1) * 12 + pi * 24, 474, 6, pi === page ? '#fff' : 'rgba(255,255,255,0.4)');
-  // Infotafel
-  const L = LEVELS[sel];
-  c.fillStyle = 'rgba(0,0,0,0.55)'; rr(c, VW / 2 - 250, 488, 500, 58, 20); c.fill();
-  c.fillStyle = '#ffd54f'; c.font = 'bold 17px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif'; c.textAlign = 'center';
-  c.fillText(WORLDS[L.world].name + ' · Level ' + L.id, VW / 2, 510);
-  c.fillStyle = '#fff'; c.font = 'bold 21px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif';
-  c.fillText(L.name, VW / 2, 535);
-}

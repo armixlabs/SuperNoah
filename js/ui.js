@@ -60,13 +60,13 @@ const UI = (() => {
 
   /* ---------- Bildschirme ---------- */
   function goTitle() {
-    G.mode = 'title'; setHud('title'); show('scrTitle');
+    hideExtras(); G.mode = 'title'; setHud('title'); show('scrTitle');
     Sfx.music('map');
   }
   function goSlots() { renderSlots(); show('scrSlots'); setHud('menu'); if (!Store.storageOk) toast('Hinweis: Dieser Browser kann nicht speichern. Bitte exportiere deinen Spielstand als Datei!', 5000); }
   function goMap() {
     if (!Store.current()) { goSlots(); return; }
-    G.mode = 'map'; G.mapToken = null; G.lvl = null; fxWipe(VW / 2, VH / 2); show(null); setHud('map'); updateMapBar();
+    hideExtras(); G.mode = 'map'; G.mapToken = null; G.lvl = null; fxWipe(VW / 2, VH / 2); show(null); setHud('map'); updateMapBar();
     Sfx.music('map');
   }
   function updateMapBar() {
@@ -74,20 +74,29 @@ const UI = (() => {
     $('mapName').textContent = '🙂 ' + s.name;
     $('mapCoins').textContent = s.coins;
     $('mapStars').textContent = Store.starCount(s); $('mapStarsMax').textContent = MAXSTARS;
+    updateMapButton();
+  }
+  function updateMapButton() {
+    const s = Store.current(), locked = !Store.isUnlocked(s, G.mapSel);
+    $('btnGo').classList.toggle('preview', locked);
+    $('btnGo').textContent = locked ? '↩ Zu ' + LEVELS[firstUnfinished(s)].id : '▶ Los!';
   }
   function startSelected() {
     if (G.mode !== 'map') return;
-    if (!Store.isUnlocked(Store.current(), G.mapSel)) return;
+    if (!Store.isUnlocked(Store.current(), G.mapSel)) {
+      selectMapLevel(firstUnfinished(Store.current()));
+      return;
+    }
     Sfx.play('select');
     show(null); startLevel(G.mapSel);
   }
-  function onLevelStart() { show(null); setHud('play'); }
+  function onLevelStart() { hideExtras(); show(null); setHud('play'); }
   function pause() {
     if (G.mode !== 'play') return;
-    G.mode = 'paused'; show('scrPause'); setHud('paused'); syncPauseIcons();
+    $('assist').classList.add('hidden'); G.mode = 'paused'; show('scrPause'); setHud('paused'); syncPauseIcons();
     if ('speechSynthesis' in window) speechSynthesis.cancel();
   }
-  function resume() { edges.clear(); clearEdges(); show(null); G.mode = 'play'; setHud('play'); }
+  function resume() { edges.clear(); clearEdges(); show(null); G.mode = 'play'; setHud('play'); refreshAssist(); }
 
   /* ---------- Spielstände ---------- */
   function firstUnfinished(s) {
@@ -193,7 +202,7 @@ const UI = (() => {
   /* ---------- Ergebnis ---------- */
   function showResults(r) {
     lastResult = r;
-    setHud('results');
+    hideExtras(); setHud('results');
     $('resTitle').textContent = r.firstClear ? 'Geschafft! 🎉' : 'Super gemacht! 🎉';
     const st = $('resStars'); st.innerHTML = '';
     r.stars.forEach((got, i) => {
@@ -208,8 +217,10 @@ const UI = (() => {
     const m = Math.floor(r.time / 60), sec = Math.floor(r.time % 60);
     $('resTime').textContent = m + ':' + String(sec).padStart(2, '0');
     let note = '';
-    if (r.newWorld) { note = 'Neue Welt freigeschaltet: ' + r.newWorld.name + '!'; setTimeout(() => Sfx.speak('Neue Welt: ' + r.newWorld.name + '!'), 2200); }
+    if (r.newWorld) { note = 'Neue Welt freigeschaltet: ' + r.newWorld.name + '!'; setTimeout(() => { if(G.mode==='results' && r===lastResult) Sfx.speak('Neue Welt: ' + r.newWorld.name + '!'); }, 2200); }
     else if (r.stars.every(Boolean)) note = 'Alle drei gefunden – toll!';
+    if(G.lvl.def.boss && r.firstClear) note='🌟 '+lightCount(Store.current())+' von 15 Lichtern! '+note;
+    if(G.lvl.def.ride && r.firstClear) note=chapter()[0]+' in der Garage freigeschaltet!';
     if (!r.saveOk) note += ' (Speichern im Browser hat nicht geklappt – bitte exportieren!)';
     $('resNote').textContent = note;
     const hasNext = !r.ending && G.levelIndex + 1 < LEVELS.length;
@@ -224,7 +235,7 @@ const UI = (() => {
     Sfx.play('select');
     if (lastResult && lastResult.ending) {
       const s = Store.current();
-      $('endText').textContent = `Super ${s.name} hat alle neun Welten gerettet, den Drachen gezähmt und den Meister-Räuber gefangen! Du hast ${Store.starCount(s)} von ${MAXSTARS} Schätzen gefunden.` +
+      $('endText').textContent = `Super ${s.name} hat alle 15 Lichter zurückgebracht. Der Leuchtturm strahlt wieder! Du hast ${Store.starCount(s)} von ${MAXSTARS} Schätzen gefunden.` +
         (Store.starCount(s) < MAXSTARS ? ' Findest du auch noch die anderen?' : ' Wow, wirklich alle!');
       show('scrEnding');
       Sfx.music('map'); Sfx.play('win');
@@ -236,7 +247,7 @@ const UI = (() => {
 
   /* ---------- Einstellungen ---------- */
   function applySettings() {
-    Sfx.setOpts({ sfx: settings.sfx, music: settings.music, speech: settings.speech });
+    G.coop=!!settings.coop; $('setCoop').checked=G.coop; Sfx.setOpts({ sfx: settings.sfx, music: settings.music, speech: settings.speech });
     $('setSfx').checked = settings.sfx; $('setMusic').checked = settings.music; $('setSpeech').checked = settings.speech;
     $('setTouch').value = settings.touch;
     Store.saveSettings(settings);
@@ -255,6 +266,19 @@ const UI = (() => {
 
   /* ---------- Knöpfe verbinden ---------- */
   function wire() {
+    $('btnHouse').onclick=()=>{setHud('play');$('hud').classList.add('hidden'); enterHouse()};
+    $('leaveHouse').onclick=goMap;
+    $('decorate').onclick=async()=>{
+      const s=Store.current();
+      const options=DECOR.map((d,i)=>({label:d+' · 30 🪙',value:i})).filter(b=>!s.decor.includes(b.value));
+      G.mode='furnish';
+      const i=await ask('Dein Zuhause', options.length?'Du hast '+s.coins+' Münzen.':'Alle Zimmer sind eingerichtet!', [...options,{label:'Zurück',value:null}]);
+      if(i!=null && s.coins>=30){s.coins-=30;s.decor.push(i);Store.commit();Sfx.play('buy')}
+      else if(i!=null)toast('Sammle noch '+(30-s.coins)+' Münzen.');
+      G.mode='house';
+    };
+    $('assist').onclick=activateAssist;
+    $('setCoop').onchange=e=>{settings.coop=e.target.checked;applySettings()};
     const on = (id, fn) => $(id).addEventListener('click', e => { Sfx.ensure(); fn(e); e.currentTarget.blur(); });
     on('btnPlay', () => { Sfx.play('select'); goSlots(); });
     on('btnHelp', () => { Sfx.play('select'); show('scrHelp'); });
@@ -308,7 +332,7 @@ const UI = (() => {
     // Menüs auch mit Esc schließen
     window.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || !$('modal').classList.contains('hidden')) return;
-      if (G.mode === 'paused') resume();
+      if(G.mode==='house') goMap(); else if (G.mode === 'paused') resume();
       else if (!$('scrShop').classList.contains('hidden') || !$('scrSaveMenu').classList.contains('hidden')) goMap();
       else if (!$('scrSettings').classList.contains('hidden')) closeSettings();
       else if (!$('scrHelp').classList.contains('hidden') || !$('scrSlots').classList.contains('hidden')) goTitle();
@@ -323,7 +347,7 @@ const UI = (() => {
     goTitle();
   }
 
-  return { touchOn, goMap, goTitle, startSelected, onLevelStart, pause, resume, showResults, toast, boot };
+  return { touchOn, goMap, goTitle, updateMapButton, startSelected, onLevelStart, pause, resume, showResults, toast, boot };
 })();
 
 UI.boot();

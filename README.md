@@ -1,145 +1,115 @@
-# 🚒 Super Noah
+# Super Noah 2.0 – Die 15 Lichter des Leuchtturms
 
-**Ein buntes Jump & Run für Kinder ab etwa 5 Jahren – mit Dinos, Feuerwehr, Weltraum, Eis, Meer, Robotern, Rittern, einem Chemielabor und der Polizei. Läuft komplett im Browser, ohne Installation, ohne Internet, ohne Server.**
+Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rücken eines Langhalses, im Bauch eines Schiffswracks und hoch über den Wolken. In jeder der **15 Welten** wartet ein Licht. Wer in allen **75 Levels** die drei Schätze findet, bringt **225 Schätze** nach Hause.
 
-*Super Noah is a colourful browser-based jump & run for young children. Open `index.html` and play – no install, no build step, no network. Works with keyboard, gamepad or touchscreen. The game is in German and reads signs and hints aloud.*
+[**Super Noah 2.0 herunterladen**](https://github.com/armixlabs/SuperNoah/releases/download/v2.0.0/Super-Noah-2.0.html) · [Versionshinweise](https://github.com/armixlabs/SuperNoah/releases/tag/v2.0.0)
 
-![Super Noah](docs/screenshots/titel.jpg)
+**English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels, play solo or share a keyboard with a friend. Download the HTML file above and open it in your browser to play offline. No installation or account is required.
+
+![Titelbild von Super Noah 2.0](docs/screenshots/titel-2.png)
 
 ## Spielen
 
-1. Repository herunterladen (**Code → Download ZIP**) oder klonen.
-2. **`index.html`** per Doppelklick öffnen. Das Spiel startet im Standardbrowser (Chrome, Edge, Firefox oder Safari).
-3. **▶ Spielen** → freien Platz wählen → Namen eingeben → auf der Karte **▶ Los!**
+Öffne die heruntergeladene HTML-Datei per Doppelklick im Browser. Falls du das gesamte Projekt als ZIP heruntergeladen hast, entpacke es zuerst und öffne dann [index.html](index.html). Wähle **Spielen → Neues Spiel**, gib einen Namen ein und drücke auf der Karte **Los!** Für unterwegs reicht die einzelne Datei [Super-Noah-2.0.html](dist/Super-Noah-2.0.html). Beide Fassungen laufen ohne Installation und Internet.
 
-Zum Mitnehmen auf einen anderen Computer einfach den ganzen Ordner kopieren. Es gibt keine Abhängigkeiten und keinen Build-Schritt.
+Die Pfeile am Kartenrand blättern durch fünf Seiten mit je drei Welten. Auch verschlossene Level kannst du dir auf der Karte ansehen. Mit dem Zurück-Pfeil rechts unten springst du zum ersten offenen, noch nicht abgeschlossenen Level. Ein Zieleinlauf schaltet das nächste Level frei. Fehlende Schätze kannst du später holen.
 
-**Auf Tablet oder Handy:** Dort lässt sich eine lokale HTML-Datei meist nicht direkt öffnen. Am einfachsten legt man den Ordner auf einen beliebigen Webspace (z. B. GitHub Pages oder Cloudflare) und öffnet die Adresse im Browser. Mit „Zum Home-Bildschirm hinzufügen“ startet das Spiel dann wie eine App. Das Spiel läuft im Querformat.
-
-## Neun Welten, 27 Level
-
-Jede Welt hat ihre eigene Spielidee, drei Level und am Ende einen Boss. In jedem Level warten **drei Schätze** – insgesamt 81.
-
-| | |
-|:---:|:---:|
-| ![Dino-Tal](docs/screenshots/welt1-dino.jpg) | ![Feuerwehr-Stadt](docs/screenshots/welt2-feuerwehr.jpg) |
-| **🦕 Dino-Tal** – Mini-Raptoren, Flugsaurier, Lava-Feuerbälle. Schätze: Dino-Eier. | **🚒 Feuerwehr-Stadt** – mit der Wasserspritze Feuer löschen und Kätzchen retten. |
-| ![Weltraum](docs/screenshots/welt3-weltraum.jpg) | ![Eis-Land](docs/screenshots/welt4-eis.jpg) |
-| **🚀 Weltraum** – wenig Schwerkraft, riesige Sprünge, Meteoriten. Schätze: Sterne. | **❄️ Eis-Land** – rutschiger Boden, fallende Eiszapfen, Pinguin-Babys retten. |
-| ![Tiefsee](docs/screenshots/welt5-tiefsee.jpg) | ![Roboter-Station](docs/screenshots/welt6-roboter.jpg) |
-| **🌊 Tiefsee** – hier wird geschwommen! Quallen, Seeigel, ein versunkenes Schiff und Perlen. | **🤖 Roboter-Station** – Laufbänder, Laser-Schranken, Schwebe-Plattformen und goldene Zahnräder. |
-| ![Ritterburg](docs/screenshots/welt7-ritter.jpg) | ![Chemielabor](docs/screenshots/welt8-labor.jpg) |
-| **🏰 Ritterburg** – mit dem Schwert Kobolde verjagen, Burggräben, Steinschlag und Königskronen. | **🧪 Chemielabor** – grüne Säure, tropfende Kolben und eine Schaumspritze gegen Schleim-Kleckse. Schätze: Zauberkristalle. |
-| ![Polizei-Einsatz](docs/screenshots/welt9-polizei.jpg) | |
-| **🚓 Polizei-Einsatz** – Gauner mit dem Fangnetz einfangen, Alarm-Laser im Museum und gestohlene Juwelen zurückholen. | |
-
-### Die Bosse
-
-| ![Großer T-Rex](docs/screenshots/boss-trex.jpg) | ![Riesen-Krake](docs/screenshots/boss-krake.jpg) | ![Feuer-Drache](docs/screenshots/boss-drache.jpg) |
-|:---:|:---:|:---:|
-| **Großer T-Rex** – dreimal auf den Kopf hüpfen | **Riesen-Krake** – spritzt Tinte, von oben anschwimmen | **Feuer-Drache** – speit Feuer, Schwert und Sprünge helfen |
-
-Außerdem warten der **Feuer-Riese** (wirft Feuerbälle, Wasser hilft), das **Alien-UFO** (kommt ab und zu herunter), der **Schnee-Yeti** (wirft Schneebälle), der **Mega-Roboter** (schießt Blitze), **Professor Blubb** (wirft Säure-Kolben) und als Endgegner der **Meister-Räuber**, der mit Geldsäcken wirft. Nach jedem Sieg öffnet sich das Tor, und der dritte Schatz erscheint. Waffen zum Schießen gibt es im ganzen Spiel nicht.
-
-### Ein Werkzeug, das mitwandert
-
-Was Noah am Ende eines Levels in der Hand hält, nimmt er ins nächste Level mit. Kommt er in eine neue Welt, verwandelt sich das Werkzeug passend dazu – die Wasserspritze aus der Feuerwehr-Stadt wird in der Ritterburg zum **Schwert**, im Chemielabor zur **Schaumspritze** und beim Polizei-Einsatz zum **Fangnetz**. Ein Hinweis im Spiel zeigt die Verwandlung an und liest sie vor.
-
-| Welt | Werkzeug | Taste X / blauer Knopf |
-|---|---|---|
-| Dino-Tal, Feuerwehr-Stadt, Weltraum, Eis-Land, Roboter-Station | Wasserspritze | gedrückt halten zum Spritzen |
-| Tiefsee | Blasen-Spritze | gedrückt halten für Luftblasen |
-| Ritterburg | Schwert | drücken zum Schlagen, wehrt auch Feuer ab |
-| Chemielabor | Schaumspritze | gedrückt halten, löscht auch Säure-Kolben |
-| Polizei-Einsatz | Fangnetz | drücken, um Gauner einzufangen |
-
-Wer getroffen wird, verliert das Werkzeug. In jeder Welt gibt es aber Kisten, in denen ein neues steckt.
-
-### Die Weltkarte
-
-![Weltkarte](docs/screenshots/weltkarte.jpg)
-
-Die Weltkarte hat drei Seiten mit je drei Welten. Die Level werden nacheinander freigeschaltet, und unter jedem Level zeigt die Karte, welche Schätze schon gefunden sind.
+Auf Handy und Tablet im Querformat spielen. Falls das Gerät lokale HTML-Dateien nur als Vorschau öffnet, kann das Spiel auch von einem statischen Webserver geladen werden.
 
 ## Steuerung
 
-| | Tastatur | Tablet / Handy | Gamepad |
+| Aktion | Tastatur | Touch | Gamepad |
 |---|---|---|---|
-| Laufen | ← → (oder A / D) | ◀ ▶ | Steuerkreuz / Stick |
-| Springen / Schwimmen | Leertaste oder ↑ (länger drücken = höher; im Meer gedrückt halten) | roter ⬆-Knopf | A |
-| Werkzeug benutzen | X | blauer 💦-Knopf | X |
+| Bewegen | ← und → | Pfeile | Steuerkreuz oder Stick |
+| Springen, steigen, schwimmen | Leertaste oder ↑ | Roter Pfeil | A |
+| Werkzeug oder Fahrzeugfunktion | X | Blauer Knopf | X |
 | Pause | P oder Esc | ⏸ | Start |
 
-Auf Touch-Geräten erscheinen die großen Knöpfe automatisch. In den Einstellungen lassen sie sich auch dauerhaft ein- oder ausschalten.
+- Längeres Drücken lässt Noah höher springen. Halte die Taste im Wasser, beim Fliegen und auf Leitern gedrückt, um aufzusteigen.
+- An einer Fahne füllen sich die Herzen wieder auf. Nach zwei Fehlversuchen im selben Abschnitt kannst du den **Helfer** einschalten. Der Stern schützt Noah und hilft über Lücken.
+- Unter **Einstellungen → Zweiter Spieler** kannst du zu zweit an einer Tastatur spielen. Eine Person bewegt Noah mit den Pfeiltasten. Die andere fliegt mit **W A S D** als Stern, sammelt Münzen und gibt Noah bei Berührung einen Schutzschild.
+- Die Sprachausgabe liest Schilder und Tipps vor, sofern eine passende Stimme auf dem Gerät verfügbar ist. Geräusche, Musik, Vorlesen und Touch-Knöpfe lassen sich einzeln einstellen.
 
-## Kindgerecht gemacht
+## Die Reise
 
-- **Kein Game Over:** Wer alle Herzen verliert oder herunterfällt, startet einfach an der letzten Fahne neu. Fahnen füllen die Herzen wieder auf.
-- **Vorlesen:** Schilder und Tipps werden mit der Sprachausgabe des Browsers auf Deutsch vorgelesen und sprechen das Kind mit seinem eingegebenen Namen an. Abschaltbar in den Einstellungen.
-- **Faire Sprünge:** Springen klappt auch kurz nach der Kante und kurz vor der Landung.
-- **Warnungen vor Gefahren:** Laser blinken, bevor sie angehen, und fallende Eiszapfen und Meteoriten zeigen vorher einen roten Kreis.
-- **Helfer:** Der Helm schützt einmal vor einem Treffer, die Wasserspritze löscht Feuer und verjagt Gegner.
-- **Wie weit noch?** Eine Leiste am unteren Rand zeigt, wie weit es bis zum Ziel ist und wo die Fahnen stehen.
-- **Gleich weiter:** Nach jedem Level führt ein großer Knopf direkt ins nächste Level.
+Zwei Erkundungen führen in jede Welt ein. Im dritten Level fährt, reitet oder fliegt Noah. Im vierten erledigt er einen Auftrag. Im Finale helfen ihm passende Gegenstände. Der T-Rex hat Hunger, die Krake steckt in Seilen fest und König Karamell braucht Erdbeeren.
 
-## Der Kleiderschrank
+| Nr. | Welt | Unterwegs mit | Auftrag im vierten Level | Finale |
+|---|---|---|---|---|
+| 1 | Dino-Tal | Langhals | Früchte zum Nest bringen | T-Rex |
+| 2 | Feuerwehr-Stadt | Feuerwehrauto | Die Drehleiter erklimmen | Feuer-Riese |
+| 3 | Weltraum | Raumschiff | Die Sternenwarte mit Strom versorgen | Alien-UFO |
+| 4 | Eis-Land | Schlitten | Fische für den Pinguin finden | Schnee-Yeti |
+| 5 | Tiefsee | U-Boot | Knoten in der versunkenen Stadt lösen | Riesen-Krake |
+| 6 | Roboter-Station | Laufroboter | Roboter reparieren | Mega-Roboter |
+| 7 | Ritterburg | Drache | Die Zugbrücke öffnen | Feuer-Drache |
+| 8 | Chemielabor | Flugkapsel | Rot und Gelb mischen | Professor Blubb |
+| 9 | Polizei-Einsatz | Polizeiauto | Spuren auf den Dächern finden | Meister-Räuber |
+| 10 | Pirateninsel | Segelboot | Schlüssel für die Schatztruhe suchen | Käpt’n Klabauter |
+| 11 | Baustelle | Bagger | Eine Brücke bauen | Abrissroboter |
+| 12 | Dschungel | Floß | Bananen im Baumhaus finden | Riesengorilla |
+| 13 | Eisenbahn | Lokomotive | Weichen stellen | Geisterlok |
+| 14 | Süßigkeitenland | Kekswagen | Erdbeeren für die Torte holen | König Karamell |
+| 15 | Wolken-Königreich | Ballon | Die Regenbogenbrücke bauen | Gewitterriese |
 
-![Kleiderschrank](docs/screenshots/kostueme.jpg)
+![Noah taucht unter das Schiffsdeck in Level 5-2](docs/screenshots/schiffswrack-2.png)
 
-Mit den gesammelten Münzen kauft man neue Kostüme. Die Kostüme sind nur zum Anschauen und verändern das Spiel nicht.
+**Tipp für 5-2** – Schwimm von unten gegen die rissigen Planken. Über Deck wartet ein violettes Portal. Im Geheimzimmer bleiben neun Sekunden, um die Münzen zu holen. Mit der Sprungtaste kommst du früher zurück.
 
-## Spielstände
+| Feuerwehr-Stadt · 2-4 | Pirateninsel · 10-3 |
+|---|---|
+| ![Noah auf der Drehleiter](docs/screenshots/drehleiter-2.png) | ![Noah im Segelboot](docs/screenshots/segelboot-2.png) |
+| **Baustelle · 11-3** | **Süßigkeitenland · 14-5** |
+| ![Der Bagger räumt mit X Steine weg](docs/screenshots/baustelle-2.png) | ![König Karamell und die Erdbeere](docs/screenshots/karamell-2.png) |
 
-- Es gibt **3 Spielplätze**, zum Beispiel für Geschwister. Der Fortschritt wird nach jedem Level automatisch im **lokalen Speicher des Browsers** gespeichert.
-- **Exportieren:** auf der Karte **💾 Spielstand → Als Datei exportieren** (oder 💾 auf der Spielerauswahl). Es entsteht eine Datei `SuperNoah-Name-Datum.supernoah.json`.
-- **Importieren:** **📂 Spielstand importieren**, Datei auswählen und einen Platz wählen.
-- Der Browser-Speicher gehört zum jeweiligen Gerät und Browser. Wer Browserdaten löscht, löscht auch die Spielstände. Wichtige Spielstände daher als Datei exportieren.
+<details>
+<summary>Die zehn weiteren Welten in Bildern</summary>
 
-## Eigene Level bauen
+| **Dino-Tal · 1-3** | **Weltraum · 3-3** |
+|---|---|
+| ![Noah auf dem Langhals](docs/screenshots/level-1-3.png) | ![Raumschiff im Asteroidengürtel](docs/screenshots/level-3-3.png) |
+| **Eis-Land · 4-3** | **Roboter-Station · 6-1** |
+| ![Noah auf dem Schlitten](docs/screenshots/level-4-3.png) | ![Noah über den goldenen Kisten](docs/screenshots/level-6-1.png) |
+| **Ritterburg · 7-3** | **Chemielabor · 8-1** |
+| ![Drachenflug zwischen den Türmen](docs/screenshots/level-7-3.png) | ![Noah im Schrumpftunnel](docs/screenshots/level-8-1.png) |
+| **Polizei-Einsatz · 9-2** | **Dschungel · 12-1** |
+| ![Im Juwelen-Museum](docs/screenshots/level-9-2.png) | ![Baumhäuser im Dschungel](docs/screenshots/level-12-1.png) |
+| **Eisenbahn · 13-3** | **Wolken-Königreich · 15-3** |
+| ![Die Fahrt mit der Lokomotive](docs/screenshots/level-13-3.png) | ![Mit dem Ballon über dem Regenbogen](docs/screenshots/level-15-3.png) |
 
-Alle Level stehen in [`js/data.js`](js/data.js) und werden mit einem kleinen Baukasten beschrieben. Ein Beispiel:
+</details>
 
-```js
-build(L) {
-  L.ground(0, 24);                          // Boden von Spalte 0 bis 24
-  L.sign(3, 11, 'Hallo {name}! {move}');    // Schild, wird vorgelesen
-  L.blocks(12, 8, 'bqbhb');                 // Steine (b), Münzkisten (q), Helm-Kiste (h)
-  L.walker(21, 11);                         // ein Gegner
-  L.coinArc(24, 9, 4);                      // Münzbogen über einer Lücke
-  L.ground(27, 46);
-  L.plat(37, 6, 3); L.star(38, 5);          // Plattform mit Schatz
-  L.goal(44, 11);                           // Ziel
-}
+## Zuhause
+
+Auf der Karte führt **Zuhause** zum Leuchtturm. Lauf nach rechts zum Aquarium, zum Schatzregal und zur Garage. Jedes abgeschlossene dritte Level bringt einen neuen Begleiter oder ein Fahrzeug in die Garage. Mit den Münzen kannst du das Haus einrichten oder im Kleiderschrank Kostüme kaufen.
+
+![Schatzregal und Garage bei vollständiger Sammlung](docs/screenshots/garage-2.png)
+
+## Spielstände mitnehmen
+
+Der Browser speichert drei Spielstände lokal. Beim Öffnen oder Importieren eines Spielstands aus Version 1 wandern die alten Bosslevel von Platz 3 auf Platz 5 der jeweiligen Welt. Sterne, Bestzeiten, Münzen, Kostüme und bereits erreichte Welten bleiben erhalten. Die neuen dritten und vierten Level kannst du nachholen.
+
+Vor einem Geräte-, Browser- oder Dateipfadwechsel auf der Karte **Spielstand → Als Datei exportieren** wählen. Dann im Zielspiel über **Spielen → Spielstand importieren** die Datei mit der Endung `.supernoah.json` und einen freien Platz auswählen. Das gilt auch beim Wechsel zwischen `index.html` und der einzelnen Offline-Datei, da Browser für verschiedene lokale Dateien getrennte Speicher verwenden können.
+
+## Entwicklung
+
+Das Spiel verwendet klassisches JavaScript, Canvas und Web Audio. Die Grafiken entstehen beim Spielen, die Bildschirmfotos dienen nur dieser Anleitung.
+
+- [data.js](js/data.js) enthält Physik, Kostüme, Level-Bausteine und die übernommenen Strecken. [adventures.js](js/adventures.js) legt die Reihenfolge aller 75 Level, Fahrten, Aufträge und Finales fest.
+- [game.js](js/game.js) steuert Bewegung, Gegner und Kamera. [quest.js](js/quest.js) enthält Aufträge, Helfer, Geheimzimmer, Karte und Zuhause.
+- [scenery.js](js/scenery.js) zeichnet die Landschaften, das Schiffswrack, Fahrzeuge und weitere Motive. Die drei Render-Dateien liefern Figuren, Gegenstände und Effekte. [fx.js](js/fx.js) ergänzt Licht und Übergänge.
+- [ui.js](js/ui.js), [save.js](js/save.js) und [audio.js](js/audio.js) betreuen Menüs, Spielstände und Ton.
+
+Mit Node.js im Projektordner lassen sich die Tests und der Export ohne zusätzliche Pakete ausführen.
+
+```sh
+node tests/game.cjs
+node tests/reachability.cjs
+node scripts/offline.cjs
 ```
 
-Weitere Bausteine sind unter anderem `spring`, `mplat` (bewegliche Plattform), `fire`, `lava`, `meteors`, `jelly`, `urchin`, `laser`, `conv` (Laufband), `check` (Fahne) und `boss`.
-
-## Projektaufbau
-
-```
-SuperNoah/
-├── index.html          Einstiegspunkt und Menüs
-├── css/style.css       Oberfläche
-├── js/
-│   ├── data.js         Kostüme, Welten, Physik und alle Level (Level-Baukasten)
-│   ├── audio.js        Soundeffekte, Musik und Sprachausgabe
-│   ├── save.js         Spielstände, Export und Import
-│   ├── render.js       Zeichnen von Noah, Gegnern und den Welten 1–3
-│   ├── render2.js      Zeichnen der Welten 4–6
-│   ├── render3.js      Zeichnen der Welten 7–9, der Werkzeuge und der Weltkarte
-│   ├── game.js         Physik, Gegner, Bosse, Kamera und Spielschleife
-│   ├── fx.js           Feinschliff: Schatten, Licht, Übergänge, Fortschrittsleiste
-│   └── ui.js           Menüs, Kleiderschrank, Ergebnis
-├── _headers, robots.txt   optional: hält Suchmaschinen fern, wenn das Spiel online liegt
-└── docs/screenshots/   Bilder für diese Seite
-```
-
-Reines JavaScript ohne Frameworks oder Bibliotheken. Die Skripte werden als klassische `<script>`-Tags geladen und nicht als ES-Module, damit das Spiel auch direkt von der Festplatte (`file://`) läuft. Alle Grafiken werden zur Laufzeit auf einem Canvas gezeichnet, Musik und Klänge mit der Web-Audio-API erzeugt. Es gibt keine Bild- oder Tondateien.
+Der erste Test prüft unter anderem die 225 Schätze, alle Finales, Freischaltungen, Spezialaktionen und die Übernahme alter Spielstände. Er setzt Noah dafür gezielt an Testpositionen. Der zweite sucht mit der Bewegungsphysik Wege über Schätze und Pflichtaufgaben bis zum Ziel oder zur Arena. Er lässt Gegner aus und behandelt die zerbrechlichen Hindernisse in 5-2 und 11-3 als geöffnet. Der erste Test prüft das Durchbrechen separat. Das letzte Kommando erneuert die einzelne HTML-Datei in `dist`.
 
 ## Lizenz
 
-Super Noah steht unter der [MIT-Lizenz](LICENSE). Du darfst den Code frei verwenden, verändern und weitergeben, solange der Urheberhinweis erhalten bleibt.
-
-## Hinweis
-
-Super Noah ist ein eigenständiges, unabhängiges Projekt. Figuren, Grafiken, Musik, Texte und Code wurden eigens für dieses Spiel erstellt. Es steht in keiner Verbindung zu anderen Spielen, Spielefirmen oder deren Marken.
+Super Noah ist ein eigenständiges Spiel von ARMIX Labs und steht unter der [MIT-Lizenz](LICENSE).

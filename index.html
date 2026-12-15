@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1b1440">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Super Noah</title>
+<title>Super Noah 2.0</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚒</text></svg>">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -34,19 +34,22 @@
   <div id="mapBar" class="hidden">
     <div class="pill" id="mapName">Noah</div>
     <div class="pill"><i class="coin"></i> <span id="mapCoins">0</span></div>
-    <div class="pill">⭐ <span id="mapStars">0</span>/<span id="mapStarsMax">54</span></div>
+    <div class="pill">⭐ <span id="mapStars">0</span>/<span id="mapStarsMax">225</span></div>
     <div class="spacer"></div>
-    <button id="btnShop">👕 Kleiderschrank</button>
+    <button id="btnHouse">🏡 Zuhause</button>
+    <button id="btnShop">👕 Kostüme</button>
     <button id="btnSaveMenu">💾 Spielstand</button>
     <button id="btnMapSettings" class="iconbtn sm" aria-label="Einstellungen">⚙️</button>
     <button id="btnHome" class="iconbtn sm" aria-label="Hauptmenü">🏠</button>
   </div>
   <button id="btnGo" class="hidden big go">▶ Los!</button>
 
+  <div id="houseBar" class="hidden"><button id="leaveHouse">🗺️ Karte</button><button id="decorate">🛋 Einrichten</button></div>
+  <button id="assist" class="hidden">⭐ Helfer</button>
   <!-- Titel -->
   <section id="scrTitle" class="screen">
-    <h1 class="logo"><span class="l1">SUPER</span><span class="l2">NOAH</span></h1>
-    <p class="tag">🦕 Dinos · 🚒 Feuerwehr · 🚀 Weltraum · ❄️ Eis · 🌊 Meer · 🤖 Roboter · 🏰 Ritter · 🧪 Labor · 🚓 Polizei</p>
+    <h1 class="logo"><span class="l1">SUPER</span><span class="l2">NOAH</span><small>2.0</small></h1>
+    <p class="tag">Die 15 Lichter des Leuchtturms</p>
     <button id="btnPlay" class="big">▶ Spielen</button>
     <div class="row">
       <button id="btnHelp">❓ Steuerung</button>
@@ -101,6 +104,7 @@
       <label class="toggle"><input type="checkbox" id="setSfx"><span>🔊 Geräusche</span></label>
       <label class="toggle"><input type="checkbox" id="setMusic"><span>🎵 Musik</span></label>
       <label class="toggle"><input type="checkbox" id="setSpeech"><span>🗣️ Vorlesen (Schilder und Tipps)</span></label>
+      <label class="toggle"><input type="checkbox" id="setCoop"><span>👥 Zweiter Spieler · Stern mit W A S D</span></label>
       <label class="toggle sel"><span>📱 Touch-Knöpfe</span>
         <select id="setTouch"><option value="auto">Automatisch</option><option value="on">Immer an</option><option value="off">Aus</option></select>
       </label>
@@ -120,20 +124,20 @@
           <h3>⌨️ Tastatur</h3>
           <p><kbd>←</kbd> <kbd>→</kbd> laufen</p>
           <p><kbd>Leertaste</kbd> oder <kbd>↑</kbd> springen<br><small>Länger drücken = höher springen</small></p>
-          <p><kbd>X</kbd> mit Wasser spritzen</p>
+          <p><kbd>X</kbd> Werkzeug benutzen</p>
           <p><kbd>P</kbd> oder <kbd>Esc</kbd> Pause</p>
         </div>
         <div>
           <h3>📱 Tablet &amp; 🎮 Controller</h3>
-          <p>Auf dem Tablet erscheinen große Knöpfe: ◀ ▶ laufen, ⬆ springen, 💦 spritzen.</p>
-          <p>Ein Gamepad funktioniert auch: Steuerkreuz / Stick, A springen, X spritzen.</p>
+          <p>Auf dem Tablet erscheinen große Knöpfe: ◀ ▶ laufen, ⬆ springen, 💦 Werkzeug.</p>
+          <p>Ein Gamepad funktioniert auch: Steuerkreuz / Stick, A springen, X Werkzeug.</p>
         </div>
         <div>
           <h3>⭐ Tipps</h3>
           <p>In jedem Level gibt es 3 Schätze, zum Beispiel 🥚 Dino-Eier, 🐱 Kätzchen oder 🐧 Pinguin-Babys.</p>
           <p>🌊 Im Meer schwimmst du: Springen gedrückt halten!</p>
           <p>🪖 Der Helm schützt dich einmal. 💦 Mit der Spritze löschst du Feuer.</p>
-          <p>Mit Münzen kaufst du neue Kostüme im Kleiderschrank.</p>
+          <p>Im Team steuert Spieler 2 den Helferstern mit W A S D. Er sammelt Münzen und schützt Noah bei Berührung.</p>
         </div>
       </div>
       <div class="row"><button id="btnHelpBack">← Zurück</button></div>
@@ -177,7 +181,7 @@
   <section id="scrEnding" class="screen hidden dim">
     <div class="panel">
       <h2>🏆 Du hast es geschafft! 🏆</h2>
-      <p class="center big-text">🦕 🚒 🚀 ❄️ 🌊 🤖 🏰 🧪 🚓</p>
+      <p class="center big-text">🌊 🏡 🌟 🏆 🌈</p>
       <p class="center" id="endText"></p>
       <div class="row"><button id="btnEndMap" class="big">🗺️ Zur Karte</button></div>
     </div>
@@ -198,6 +202,7 @@
 <input type="file" id="fileInput" accept=".json,application/json" hidden>
 
 <script src="js/data.js"></script>
+<script src="js/adventures.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/save.js"></script>
 <script src="js/render.js"></script>
@@ -205,6 +210,8 @@
 <script src="js/render3.js"></script>
 <script src="js/game.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/quest.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>

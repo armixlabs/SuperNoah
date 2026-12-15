@@ -165,3 +165,21 @@ button.big { animation: pulseBtn 2.2s ease-in-out infinite; }
 .resline b { color: #c62828; }
 #toast { animation: panelIn .25s; box-shadow: 0 .4em 1em rgba(0,0,0,.35); }
 @media (prefers-reduced-motion: reduce) { .panel, button.big, .logo span, #toast { animation: none; } }
+
+/* Die 15 Lichter */
+.logo {position:relative;font-size:5.7em;letter-spacing:-.025em;font-weight:1000}
+.logo small {position:absolute;right:-2.2em;top:.28em;color:#18244c;background:#ffdd65;border:.12em solid #fff3bb;box-shadow:0 .2em #9b4b21;transform:rotate(12deg);font-size:.29em;border-radius:1em;padding:.1em .32em;letter-spacing:0}
+#scrTitle {padding-top:2.9em;background:linear-gradient(#19334f38,transparent 58%,#03192f12)}
+#scrTitle .tag {font-size:1.35em;background:#1a274ed9;letter-spacing:.025em;margin:.42em 0 .45em}
+#btnPlay {font-size:1.82em;padding:.5em 1.65em}
+#mapBar {background:#151736f2;padding:.65em .8em;white-space:nowrap}
+#mapName {max-width:9em;overflow:hidden;text-overflow:ellipsis}
+#houseBar {position:absolute;top:.65em;left:.75em;right:.75em;display:flex;justify-content:space-between}
+#assist {position:absolute;top:4.5em;left:1em;z-index:6}
+#scrSettings .panel {max-width:38em}
+.panel {touch-action:pan-y}
+#modalBtns{flex-wrap:wrap}
+#modal .panel{max-width:36em}
+#touch .tpad button{backdrop-filter:none;-webkit-backdrop-filter:none}
+#btnGo{bottom:.8em}
+#btnGo.preview{animation:none;font-size:1.35em;background:#384a81;box-shadow:0 .2em #202954}

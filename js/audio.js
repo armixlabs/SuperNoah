@@ -125,6 +125,13 @@ const Sfx = (() => {
     boss: { bpm: 160, lead: 'sawtooth', bass: [40, 40, 52, 40, 40, 52, 40, 51, 38, 38, 50, 38, 38, 50, 38, 49],
       mel: [64, _, 67, _, 63, _, 67, _, 64, _, 70, _, 69, _, 67, _, 64, _, 67, _, 72, _, 71, _, 67, _, 63, _, 64, _, _, _] },
   };
+  ['pirate','build','jungle','rail','candy','sky'].forEach((theme,i)=>{
+    const source=SONGS[['knight','robo','dino','city','ice','space'][i]];
+    const shift=[3,-5,2,-3,4,5][i];
+    SONGS[theme]={...source, bpm:[117,122,146,153,132,108][i],
+      mel:source.mel.slice().reverse().map(n=>n==null?n:n+shift),
+      bass:source.bass.map(n=>n==null?n:n+shift)};
+  });
   const midi = n => 440 * Math.pow(2, (n - 69) / 12);
   let song = null, songName = '', step = 0, nextT = 0, timer = null;
 

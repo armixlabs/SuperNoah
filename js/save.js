@@ -16,13 +16,14 @@ const Store = (() => {
   function sanitize(s) {
     s = s || {};
     const o = {
-      app: 'SuperNoah', version: 1,
+      app: 'SuperNoah', version: 2,
+      decor: Array.isArray(s.decor) ? [...new Set(s.decor.filter(i=>Number.isInteger(i)&&i>=0&&i<5))] : [],
       name: String(s.name || 'Noah').trim().slice(0, 16) || 'Noah',
       created: +s.created || Date.now(), updated: +s.updated || Date.now(),
       coins: Math.max(0, Math.floor(+s.coins || 0)),
       outfit: OUTFIT_IDS.includes(s.outfit) ? s.outfit : 'feuerwehr',
       owned: Array.isArray(s.owned) ? s.owned.filter(id => OUTFIT_IDS.includes(id)) : [],
-      levels: {}, ending: !!s.ending,
+      levels: {}, ending: s.version===2 && !!s.ending,
       carry: ['none', 'helmet', 'hose'].includes(s.carry) ? s.carry : 'none',
       carryTheme: typeof s.carryTheme === 'string' ? s.carryTheme.slice(0, 12) : '',
     };
@@ -32,7 +33,8 @@ const Store = (() => {
       for (const id of Object.keys(s.levels)) {
         if (!LEVEL_IDS.includes(id)) continue;
         const L = s.levels[id] || {};
-        o.levels[id] = {
+        const mapped = s.version!==2 && id.endsWith('-3') ? id.slice(0,-1)+'5' : id;
+        o.levels[mapped] = {
           done: !!L.done,
           stars: [0, 1, 2].map(i => !!(L.stars && L.stars[i])),
           best: Math.max(0, +L.best || 0),
@@ -65,7 +67,7 @@ const Store = (() => {
 
   const starCount = s => s ? Object.values(s.levels).reduce((n, l) => n + l.stars.filter(Boolean).length, 0) : 0;
   const doneCount = s => s ? Object.values(s.levels).filter(l => l.done).length : 0;
-  const isUnlocked = (s, idx) => idx === 0 || !!(s && s.levels[LEVELS[idx - 1].id] && s.levels[LEVELS[idx - 1].id].done);
+  const isUnlocked = (s, idx) => idx === 0 || !!s && LEVELS.slice(idx-1).some(l => s.levels[l.id]?.done);
 
   function exportSave(s) {
     if (!s) return;

@@ -78,17 +78,6 @@ drawCoin = function (c, x, y, t, seed = 0) {
   if (t && (t * 0.9 + seed * 0.37) % 1 < 0.14) star5(c, x + 6, y - 8, 5, 1.8, t * 4, 'rgba(255,255,255,0.95)');
 };
 
-/* ---------- Dunst am Horizont für mehr Tiefe ---------- */
-const _fxBg = drawBackground;
-drawBackground = function (c, theme, cam, t) {
-  _fxBg(c, theme, cam, t);
-  const haze = { dino: '255,255,255', city: '255,200,150', ice: '255,255,255', knight: '255,255,255', police: '90,120,220' }[theme];
-  if (!haze) return;
-  const g = c.createLinearGradient(0, 330, 0, 520);
-  g.addColorStop(0, `rgba(${haze},0)`); g.addColorStop(0.6, `rgba(${haze},0.22)`); g.addColorStop(1, `rgba(${haze},0)`);
-  c.fillStyle = g; c.fillRect(0, 330, VW, 190);
-};
-
 /* ---------- Stimmung über dem Bild: schwebende Teilchen, Wasser, Vignette ---------- */
 function fxAmbient(c, theme, t, cam) {
   if (theme === 'city') {
@@ -127,9 +116,6 @@ drawGame = function (c) {
   fxVignette(c, theme === 'lab' || theme === 'ice' ? 0.14 : 0.24);
 };
 
-const _fxDrawMap = drawMap;
-drawMap = function (c, t, save, sel, tokenPos) { _fxDrawMap(c, t, save, sel, tokenPos); fxVignette(c, 0.2); };
-
 /* ---------- HUD: Fortschritt im Level, Treffer-Anzeige, Touch-Knopf ---------- */
 const _fxHud = drawHUD;
 drawHUD = function (c, G) {
@@ -161,11 +147,16 @@ drawHUD = function (c, G) {
     c.strokeStyle = `rgba(255,82,82,${0.4 + a * 0.5})`; c.lineWidth = 3; circle(c, 26, 30, 19 + a * 3); c.stroke();
   }
   // Touch-Knopf zeigt das aktuelle Werkzeug
-  const tool = toolOf(lvl.theme), key = tool + '|' + (p.power === 'hose');
+  const special = lvl.id === '11-3' ? '🚜' : lvl.id === '6-3' ? '⚙️' : '';
+  const tool = toolOf(lvl.theme), key = special + tool + '|' + (p.power === 'hose');
   if (key !== FX.touchKey) {
     FX.touchKey = key;
     const b = document.querySelector('#touch [data-act="spray"]');
-    if (b) { b.textContent = { water: '💦', bubble: '🫧', foam: '🫧', sword: '🗡️', net: '🥅' }[tool]; b.style.opacity = p.power === 'hose' ? '' : '0.35'; }
+    if (b) {
+      b.textContent = special || { water: '💦', bubble: '🫧', foam: '🫧', sword: '🗡️', net: '🥅' }[tool];
+      b.style.opacity = special || p.power === 'hose' ? '' : '0.35';
+      b.setAttribute('aria-label', special === '🚜' ? 'Graben' : special ? 'Weg freiräumen' : 'Werkzeug benutzen');
+    }
   }
 };
 
