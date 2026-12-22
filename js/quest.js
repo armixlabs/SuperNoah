@@ -14,6 +14,7 @@ function resetQuest(def) {
   G.help = false;
   G.fails = 0;
   G.prize = null;
+  G.held = false;
   G.tasks = 0;
   G.bonus = null;
   G.lavaX = 0;
@@ -45,7 +46,7 @@ function activateAssist() {
   if (G.mode !== 'play') return;
   G.help = true;
   refreshAssist();
-  G.player.hearts = 3;
+  G.player.hearts = maxHearts();
   Sfx.speak('Der Stern schützt dich jetzt. Du kannst über Löcher laufen.');
   Sfx.play('power');
 }
@@ -272,12 +273,13 @@ function questHUD(c) {
   const { rect, text } = brushes(c),
     d = G.lvl.def;
   if (d.ride && d.world === 10) {
-    rect(126, 7, 53, 47, 10, '#253153');
-    text('🚜', 152, 41, 26);
+    const more = (maxHearts() - 3) * 38;
+    rect(126 + more, 7, 53, 47, 10, '#253153');
+    text('🚜', 152 + more, 41, 26);
   }
   if (G.bannerT > 0 || G.mode !== 'play') return;
   let msg = d.mission ? chapter()[4] + '  ' + G.tasks + ' / 3' : d.ride ? chapter()[0] : '';
-  if (G.boss?.active && G.boss.state !== 'dead') msg = chapter()[4] + '  ' + chapter()[6];
+  if (G.boss?.active && G.boss.state !== 'dead') msg = chapter()[4] + '  ' + hintText(chapter()[6]);
   if (!msg) return;
   c.font = '900 16px system-ui';
   const width = Math.min(870, c.measureText(msg).width + 44);

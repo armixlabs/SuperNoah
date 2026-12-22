@@ -662,7 +662,8 @@ function drawBoss(c, e, t) {
 function drawHUD(c, G) {
   const p = G.player, theme = G.lvl.theme;
   // Herzen
-  for (let i = 0; i < 3; i++) {
+  const more = (maxHearts() - 3) * 38;
+  for (let i = 0; i < maxHearts(); i++) {
     const x = 26 + i * 38, y = 14;
     heartShape(c, x + 2, y + 2, 30, 'rgba(0,0,0,0.3)');
     heartShape(c, x, y, 30, i < p.hearts ? '#e53935' : 'rgba(255,255,255,0.35)');
@@ -670,11 +671,11 @@ function drawHUD(c, G) {
   }
   // Kraft
   if (p.power !== 'none') {
-    c.fillStyle = 'rgba(0,0,0,0.25)'; rr(c, 130, 10, 44, 40, 10); c.fill();
-    drawPowerIcon(c, p.power, 152, 30, 0.9);
+    c.fillStyle = 'rgba(0,0,0,0.25)'; rr(c, 130 + more, 10, 44, 40, 10); c.fill();
+    drawPowerIcon(c, p.power, 152 + more, 30, 0.9);
   }
   // Münzen
-  const mx = p.power !== 'none' || G.lvl.id === '11-3' ? 190 : 140;
+  const mx = (p.power !== 'none' || G.lvl.id === '11-3' ? 190 : 140) + more;
   c.fillStyle = 'rgba(0,0,0,0.25)'; rr(c, mx, 10, 96, 40, 12); c.fill();
   drawCoin(c, mx + 22, 30, 0);
   c.font = 'bold 24px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Arial, sans-serif'; c.textAlign = 'left';

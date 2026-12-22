@@ -181,16 +181,17 @@ const UI = (() => {
       const cv = document.createElement('canvas'); cv.width = 100; cv.height = 120; card.appendChild(cv);
       drawPreview(cv, o.id, 'hose');
       const nm = document.createElement('div'); nm.className = 'oname'; nm.textContent = o.name; card.appendChild(nm);
+      const sk = document.createElement('div'); sk.className = 'oskill'; sk.textContent = o.skill; card.appendChild(sk);
       const b = document.createElement('button');
       if (worn) { b.textContent = '✔ Angezogen'; b.disabled = true; }
-      else if (owned) { b.textContent = '👕 Anziehen'; b.onclick = () => { s.outfit = o.id; Store.commit(); Sfx.play('select'); Sfx.speak(o.name); renderShop(); }; }
+      else if (owned) { b.textContent = '👕 Anziehen'; b.onclick = () => { s.outfit = o.id; Store.commit(); Sfx.play('select'); Sfx.speak(o.name + '. ' + o.skill); renderShop(); }; }
       else {
         b.innerHTML = COIN + ' ' + o.price; b.disabled = s.coins < o.price;
         b.title = s.coins < o.price ? 'Noch ' + (o.price - s.coins) + ' Münzen sammeln' : 'Kaufen';
         b.onclick = () => {
           if (s.coins < o.price) return;
           s.coins -= o.price; s.owned.push(o.id); s.outfit = o.id; Store.commit();
-          Sfx.play('buy'); Sfx.speak('Super! Ein neues Kostüm: ' + o.name);
+          Sfx.play('buy'); Sfx.speak('Super! Ein neues Kostüm: ' + o.name + '. ' + o.skill);
           renderShop(); updateMapBar();
         };
       }

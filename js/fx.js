@@ -48,7 +48,7 @@ function drawShadows(c, cam) {
   };
   for (const e of G.ents) {
     if (e.dead) continue;
-    if (e.type === 'walker' || e.type === 'spiky' || e.type === 'flyer' || e.type === 'jelly' || e.type === 'item' || e.type === 'star') one(e, 1);
+    if (e.type === 'walker' || e.type === 'spiky' || e.type === 'flyer' || e.type === 'foe' || e.type === 'jelly' || e.type === 'item' || e.type === 'star') one(e, 1);
     else if (e.type === 'boss' && e.state !== 'dead') one(e, 0.9);
   }
   const p = G.player;
@@ -147,7 +147,7 @@ drawHUD = function (c, G) {
     c.strokeStyle = `rgba(255,82,82,${0.4 + a * 0.5})`; c.lineWidth = 3; circle(c, 26, 30, 19 + a * 3); c.stroke();
   }
   // Touch-Knopf zeigt das aktuelle Werkzeug
-  const special = lvl.id === '11-3' ? '🚜' : lvl.id === '6-3' ? '⚙️' : '';
+  const special = G.held ? chapter()[4] : lvl.id === '11-3' ? '🚜' : lvl.id === '6-3' ? '⚙️' : '';
   const tool = toolOf(lvl.theme), key = special + tool + '|' + (p.power === 'hose');
   if (key !== FX.touchKey) {
     FX.touchKey = key;
@@ -155,7 +155,7 @@ drawHUD = function (c, G) {
     if (b) {
       b.textContent = special || { water: '💦', bubble: '🫧', foam: '🫧', sword: '🗡️', net: '🥅' }[tool];
       b.style.opacity = special || p.power === 'hose' ? '' : '0.35';
-      b.setAttribute('aria-label', special === '🚜' ? 'Graben' : special ? 'Weg freiräumen' : 'Werkzeug benutzen');
+      b.setAttribute('aria-label', G.held ? 'Werfen' : special === '🚜' ? 'Graben' : special ? 'Weg freiräumen' : 'Werkzeug benutzen');
     }
   }
 };

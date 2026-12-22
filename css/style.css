@@ -70,6 +70,7 @@ code { background: #f1e6c8; padding: 0 .3em; border-radius: .3em; }
 .outfit.worn { border-color: #43a047; background: #e8f5e9; }
 .outfit canvas { width: 4em; height: 4.8em; }
 .outfit .oname { font-weight: bold; font-size: .9em; }
+.outfit .oskill { font-size: .75em; line-height: 1.2; min-height: 2.4em; color: #6a5a3a; }
 .outfit button { font-size: .9em; padding: .45em .6em; }
 
 /* Einstellungen */

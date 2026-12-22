@@ -11,4 +11,4 @@ const html = read('index.html')
     '<script>\n' + read(file).replace(/<\/script/gi, '<\\/script') + '\n</script>');
 if (/<script src=|<link rel="stylesheet"/.test(html)) throw new Error('Unvollständige Offline-Datei');
 fs.mkdirSync(path.join(root, 'dist'), {recursive: true});
-fs.writeFileSync(path.join(root, 'dist', 'Super-Noah-2.0.html'), html);
+fs.writeFileSync(path.join(root, 'dist', 'Super-Noah-2.1.html'), html);
