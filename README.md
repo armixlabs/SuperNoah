@@ -2,11 +2,9 @@
 
 Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rücken eines Langhalses, im Bauch eines Schiffswracks und hoch über den Wolken. In jeder der **15 Welten** wartet ein Licht. Wer in allen **75 Levels** die drei Schätze findet, bringt **225 Schätze** nach Hause.
 
-[**Super Noah 2.0 herunterladen**](https://github.com/armixlabs/SuperNoah/releases/download/v2.0.0/Super-Noah-2.0.html) · [Versionshinweise](https://github.com/armixlabs/SuperNoah/releases/tag/v2.0.0)
+[**Super Noah 3.0 herunterladen**](https://github.com/armixlabs/SuperNoah/releases/download/v3.0.0/Super-Noah-3.0.html) · [Versionshinweise](https://github.com/armixlabs/SuperNoah/releases/tag/v3.0.0)
 
 **English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels in 2D or 3D, play solo or share a keyboard with a friend. Download the HTML file above and open it in your browser to play offline. No installation or account is required.
-
-> **Vorabstand von 3.0** – Dieser Quellcode enthält den neuen 3D-Modus. Veröffentlicht ist bisher Version 2.0, auf sie zeigt der Download oben. Zum Ausprobieren von 3.0 dient die Datei [Super-Noah-3.0.html](dist/Super-Noah-3.0.html).
 
 ![Titelbild von Super Noah](docs/screenshots/titel-2.png)
 
@@ -28,7 +26,7 @@ In 3D läuft Noah auch nach hinten und nach vorn. Er weicht Gegnern seitlich aus
 
 Der 3D-Modus braucht einen Browser mit WebGL 2. Fehlt es, bleibt das Spiel bei 2D und sagt Bescheid. Auf langsameren Geräten nimmt das Spiel Schatten und Unschärfe von selbst zurück. Geheimzimmer und Zuhause bleiben in 2D.
 
-## Seit 2.1 dabei
+## Weitere Neuerungen
 
 - **Kostüme mit Fähigkeiten** – Jedes kaufbare Kostüm kann etwas anderes. Die Liste steht unter [Kostüme](#kostüme).
 - **Sechs neue Gegner** – Jede der Welten 10 bis 15 hat einen eigenen. Wie man mit ihnen umgeht, steht unter [Neue Gegner](#neue-gegner).
