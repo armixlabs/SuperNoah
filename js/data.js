@@ -15,18 +15,21 @@ const PHYSICS = {
 };
 
 const OUTFITS = [
-  { id: 'feuerwehr', name: 'Feuerwehr-Noah',   price: 0,   jacket: '#25358a', pants: '#1c2a6b', stripe: '#ffd400', helmet: '#e3261f', boots: '#222', style: 'fire' },
-  { id: 'astronaut', name: 'Astronauten-Noah', price: 80,  jacket: '#f4f4f4', pants: '#d9d9e0', stripe: '#ff7a00', helmet: '#ffffff', boots: '#5a5a66', style: 'space' },
-  { id: 'dino',      name: 'Dino-Noah',        price: 120, jacket: '#4caf50', pants: '#388e3c', stripe: '#ffeb3b', helmet: '#43a047', boots: '#2e6b31', style: 'dino' },
-  { id: 'lava',      name: 'Lava-Noah',        price: 180, jacket: '#2b2b2b', pants: '#1b1b1b', stripe: '#ff6a00', helmet: '#ff5a00', boots: '#111', style: 'fire' },
-  { id: 'eis',       name: 'Eis-Noah',         price: 150, jacket: '#4fc3f7', pants: '#0288d1', stripe: '#ffffff', helmet: '#e1f5fe', boots: '#01579b', style: 'fire' },
-  { id: 'taucher',   name: 'Taucher-Noah',     price: 200, jacket: '#fdd835', pants: '#263238', stripe: '#263238', helmet: '#fdd835', boots: '#263238', style: 'space' },
-  { id: 'roboter',   name: 'Roboter-Noah',     price: 250, jacket: '#90a4ae', pants: '#546e7a', stripe: '#ff5252', helmet: '#b0bec5', boots: '#37474f', style: 'fire' },
-  { id: 'ritter',    name: 'Ritter-Noah',      price: 220, jacket: '#9e9e9e', pants: '#616161', stripe: '#7b1fa2', helmet: '#bdbdbd', boots: '#424242', style: 'fire' },
-  { id: 'forscher',  name: 'Forscher-Noah',    price: 260, jacket: '#fafafa', pants: '#455a64', stripe: '#00bfa5', helmet: '#00bfa5', boots: '#263238', style: 'space' },
-  { id: 'polizei',   name: 'Polizei-Noah',     price: 300, jacket: '#1e3a8a', pants: '#172554', stripe: '#e3e3e3', helmet: '#1e3a8a', boots: '#111', style: 'fire' },
-  { id: 'gold',      name: 'Gold-Noah',        price: 500, jacket: '#e2b100', pants: '#b98f0a', stripe: '#fff6b0', helmet: '#ffd700', boots: '#7a5c00', style: 'fire', sparkle: true },
+  { id: 'feuerwehr', name: 'Feuerwehr-Noah', skill: 'Der Klassiker',   price: 0,   jacket: '#25358a', pants: '#1c2a6b', stripe: '#ffd400', helmet: '#e3261f', boots: '#222', style: 'fire' },
+  { id: 'astronaut', name: 'Astronauten-Noah', skill: 'Schwebt: Springen gedrückt halten', price: 80,  jacket: '#f4f4f4', pants: '#d9d9e0', stripe: '#ff7a00', helmet: '#ffffff', boots: '#5a5a66', style: 'space' },
+  { id: 'dino',      name: 'Dino-Noah', skill: 'Zerstampft Steine von oben',        price: 120, jacket: '#4caf50', pants: '#388e3c', stripe: '#ffeb3b', helmet: '#43a047', boots: '#2e6b31', style: 'dino' },
+  { id: 'lava',      name: 'Lava-Noah', skill: 'Übersteht einmal heiße Lava',        price: 180, jacket: '#2b2b2b', pants: '#1b1b1b', stripe: '#ff6a00', helmet: '#ff5a00', boots: '#111', style: 'fire' },
+  { id: 'eis',       name: 'Eis-Noah', skill: 'Rutscht nicht auf Eis',         price: 150, jacket: '#4fc3f7', pants: '#0288d1', stripe: '#ffffff', helmet: '#e1f5fe', boots: '#01579b', style: 'fire' },
+  { id: 'taucher',   name: 'Taucher-Noah', skill: 'Schwimmt schneller',     price: 200, jacket: '#fdd835', pants: '#263238', stripe: '#263238', helmet: '#fdd835', boots: '#263238', style: 'space' },
+  { id: 'roboter',   name: 'Roboter-Noah', skill: 'Springt in der Luft noch einmal',     price: 250, jacket: '#90a4ae', pants: '#546e7a', stripe: '#ff5252', helmet: '#b0bec5', boots: '#37474f', style: 'fire' },
+  { id: 'ritter',    name: 'Ritter-Noah', skill: 'Hat vier Herzen',      price: 220, jacket: '#9e9e9e', pants: '#616161', stripe: '#7b1fa2', helmet: '#bdbdbd', boots: '#424242', style: 'fire' },
+  { id: 'forscher',  name: 'Forscher-Noah', skill: 'Spürt Schätze auf',    price: 260, jacket: '#fafafa', pants: '#455a64', stripe: '#00bfa5', helmet: '#00bfa5', boots: '#263238', style: 'space' },
+  { id: 'polizei',   name: 'Polizei-Noah', skill: 'Wird beim Laufen immer schneller',     price: 300, jacket: '#1e3a8a', pants: '#172554', stripe: '#e3e3e3', helmet: '#1e3a8a', boots: '#111', style: 'fire' },
+  { id: 'gold',      name: 'Gold-Noah', skill: 'Zieht Münzen an',        price: 500, jacket: '#e2b100', pants: '#b98f0a', stripe: '#fff6b0', helmet: '#ffd700', boots: '#7a5c00', style: 'fire', sparkle: true },
 ];
+/* Jedes Kostüm hat eine Fähigkeit. wears('ritter') fragt ab, was Noah gerade trägt. */
+const wears = id => { const s = Store.current(); return !!s && s.outfit === id; };
+const maxHearts = () => wears('ritter') ? 4 : 3;
 /* Werkzeug je Welt: Der Gegenstand aus der Kiste verwandelt sich passend zur Welt */
 const TOOL_BY_THEME = { knight: 'sword', lab: 'foam', police: 'net', sea: 'bubble' };
 const toolOf = theme => TOOL_BY_THEME[theme] || 'water';

@@ -149,6 +149,7 @@ function hintText(text) {
     name: s ? s.name : 'Noah',
     move: touch ? 'Lauf mit dem Pfeil-Knopf nach rechts.' : 'Lauf mit den Pfeiltasten nach rechts.',
     jump: touch ? 'Spring mit dem roten Knopf.' : 'Spring mit der Leertaste.',
+    throw: touch ? 'mit dem blauen Knopf' : 'mit X',
     spray: (n => touch ? n.hintTouch : n.hint)(TOOL_NAMES[toolOf(G.lvl ? G.lvl.theme : 'city')]),
   };
   return text.replace(/\{(\w+)\}/g, (m, k) => parts[k] ?? m);
@@ -180,6 +181,7 @@ function spawn(s) {
     case 'laser': e.w = 12; e.x = s.x * T + T / 2 - 6; e.y = s.y * T; e.h = (s.y2 - s.y + 1) * T; e.phase = s.phase || 0; e.on = false; e.warn = false; break;
     case 'check': place(30, 80); e.active = false; break;
     case 'goal': e.w = 50; e.h = 260; e.x = s.x * T; e.y = (s.y + 1) * T - e.h; e.anim = 0; break;
+    case 'foe': setupFoe(e, s, place); break;
     case 'sign': place(34, 42); e.text = hintText(s.text); e.said = false; break;
     case 'boss': setupBoss(e, s, theme); break;
     default: return null;
@@ -200,6 +202,8 @@ function setupBoss(e, s, theme) {
   else if (theme === 'police') { e.w = 72; e.h = 100; e.name = 'Meister-Räuber'; e.hp = e.maxHp = 4; }
   else { e.w = 150; e.h = 64; e.name = 'Alien-UFO'; }
   if (G.lvl.def.world>=9){e.w=112;e.h=110}
+  if (theme==='rail'){e.w=150;e.h=92}
+  if (theme==='candy') e.hp=e.maxHp=4;
   e.name=CHAPTERS[G.lvl.def.world][3];
   e.x = s.x * T + T / 2 - e.w / 2;
   e.y = (theme === 'space' || theme === 'sea') ? s.y * T : (s.y + 1) * T - e.h;
@@ -208,7 +212,7 @@ function setupBoss(e, s, theme) {
 
 function makePlayer(x, by, power) {
   return { x, y: by - 44, w: 26, h: 44, vx: 0, vy: 0, onGround: false, facing: 1, coyote: 0, buffer: 0, inv: 0,
-    power, hearts: 3, ride: null, run: 0, sprayCD: 0, swimCD: 0, swing: 0, swingCD: 0, swingId: 0, jumping: false, prevBottom: by, visible: true, rot: 0 };
+    power, hearts: maxHearts(), ride: null, airJump: false, sprintT: 0, slip: 0, sticky: 0, lavaT: 0, lavaUsed: false, run: 0, sprayCD: 0, swimCD: 0, swing: 0, swingCD: 0, swingId: 0, jumping: false, prevBottom: by, visible: true, rot: 0 };
 }
 
 function startLevel(idx) {
@@ -253,17 +257,17 @@ function announceCarry() {
 
 /* ---------------- Spieler ---------------- */
 function updatePlayer(dt) {
-  const p = G.player, ph = G.lvl.phys;
+  const p = G.player, ph = skillPhysics(G.lvl.phys, p, dt);
   const ladder=G.ents.find(e=>e.type==='ladder'&&overlap(p,e));
   if (p.ride) { p.x += p.ride.mx; p.y += p.ride.my; }
-  const dir = (Input.right ? 1 : 0) - (Input.left ? 1 : 0);
+  const dir = p.slip > 0 ? 0 : (Input.right ? 1 : 0) - (Input.left ? 1 : 0);
   const acc = p.onGround ? ph.accel : ph.airAccel;
   if (dir) {
     if (Math.sign(p.vx) === -dir) p.vx += dir * acc * dt * 1.5;
     p.vx += dir * acc * dt; p.facing = dir;
     if (Math.abs(p.vx) > ph.run) p.vx = Math.sign(p.vx) * ph.run;
   } else {
-    const f = (p.onGround ? ph.friction : ph.friction * 0.35) * dt;
+    const f = (p.onGround ? ph.friction : ph.friction * 0.35) * dt * (p.slip > 0 ? 0.1 : 1);
     p.vx = Math.abs(p.vx) <= f ? 0 : p.vx - Math.sign(p.vx) * f;
   }
   // Springen (mit Puffer und "Kojotenzeit", damit es sich fair anfühlt)
@@ -284,7 +288,11 @@ function updatePlayer(dt) {
   } else {
     if (Input.jumpP) p.buffer = 0.14;
     p.buffer -= dt; p.coyote -= dt;
-    if (p.onGround) p.coyote = 0.1;
+    if (p.onGround) { p.coyote = 0.1; p.airJump = true; }
+    if (Input.jumpP && !p.onGround && p.coyote <= 0 && p.airJump && wears('roboter')) {
+      p.airJump = false; p.buffer = 0; p.jumping = true; p.vy = -ph.jump * 0.85;
+      Sfx.play('spring'); burst(p.x + p.w / 2, p.y + p.h, 8, ['#77f9fb', '#fff'], { up: -60, size: 5 });
+    }
     if (p.buffer > 0 && p.coyote > 0) {
       p.vy = -ph.jump; p.buffer = 0; p.coyote = 0; p.onGround = false; p.jumping = true; p.ride = null;
       Sfx.play('jump'); fxJump(p);
@@ -293,6 +301,7 @@ function updatePlayer(dt) {
     if (p.vy >= 0) p.jumping = false;
   }
   p.vy = Math.min(ph.maxFall, p.vy + ph.g * dt);
+  if (!ph.swim && Input.jump && p.vy > 130 && wears('astronaut')) p.vy = 130;
   if(G.lvl.theme==='sky' && G.ents.some(e=>e.type==='wind' && overlap(p,e)) && Input.jump)
     p.vy=Math.min(p.vy,-375);
   // Laufband schiebt mit
@@ -308,9 +317,12 @@ function updatePlayer(dt) {
   if (r.wall) p.vx = 0; else p.vx -= cv;
   if (ph.swim && p.y < 6) { p.y = 6; if (p.vy < 0) p.vy = 0; }
   p.onGround = r.ground; p.ride = null;
-  if (wasAir && r.ground && fallV > 380) fxLand(p);
+  if (wasAir && r.ground && fallV > 380) {
+    fxLand(p);
+    if (wears('dino')) stompBricks(p, ph);
+  }
   for (const e of G.ents) {
-    if (e.type !== 'mplat' || p.vy < 0) continue;
+    if ((e.type !== 'mplat' && !e.carry) || p.vy < 0) continue;
     if (p.x + p.w > e.x + 2 && p.x < e.x + e.w - 2 && p.prevBottom <= e.y - e.my + 8 && p.y + p.h >= e.y) {
       p.y = e.y - p.h; p.vy = 0; p.onGround = true; p.ride = e;
     }
@@ -332,14 +344,20 @@ function updatePlayer(dt) {
   // Lava
   const ty = Math.floor((p.y + p.h - 4) / T);
   for (let tx = Math.floor(p.x / T); tx <= Math.floor((p.x + p.w) / T); tx++) {
-    if (tileAt(tx, ty) === 'L' && p.y + p.h > ty * T + 10) { killPlayer('lava'); return; }
+    if (p.lavaT <= 0 && tileAt(tx, ty) === 'L' && p.y + p.h > ty * T + 10) {
+      if (!wears('lava') || p.lavaUsed) { killPlayer('lava'); return; }
+      // Lava-Noah prallt einmal je Fahne ab
+      p.lavaUsed = true; p.lavaT = 0.4; p.inv = 1.6; p.vy = -ph.jump * 1.1; p.jumping = false;
+      Sfx.play('steam'); burst(p.x + p.w / 2, p.y + p.h, 18, ['#ff9800', '#ffeb3b'], { up: 200 });
+    }
   }
 
   // Werkzeug: Schwert und Fangnetz schwingen, Spritzen sprühen
   const tool = toolOf(G.lvl.theme);
   if (p.swingCD > 0) p.swingCD -= dt;
   if (p.swing > 0) { p.swing -= dt; swingHits(p); }
-  if (p.power === 'hose' && (tool === 'sword' || tool === 'net')) {
+  if (G.held) p.sprayCD = 0;
+  else if (p.power === 'hose' && (tool === 'sword' || tool === 'net')) {
     if (Input.sprayP && p.swingCD <= 0) { p.swing = 0.24; p.swingCD = 0.34; p.swingId = (p.swingId || 0) + 1; Sfx.play('swish'); }
   } else if (p.power === 'hose' && Input.spray && G.lvl.id!=='11-3') {
     p.sprayCD -= dt;
@@ -391,8 +409,8 @@ function updateDying(dt) {
 function respawn() {
   const old = G.player;
   G.fails++; refreshAssist();
-  let hearts = G.dieReason === 'hit' ? 3 : old.hearts - 1;
-  if (hearts <= 0) hearts = 3;
+  let hearts = G.dieReason === 'hit' ? maxHearts() : old.hearts - 1;
+  if (hearts <= 0) hearts = maxHearts();
   G.player = makePlayer(G.check.x, G.check.y, levelStartPower());
   G.lavaX=0;
   G.player.hearts = hearts; G.buddy=null; G.player.inv = 1.5;
@@ -400,7 +418,7 @@ function respawn() {
   const b = G.boss;
   if (b && b.state !== 'dead' && !b.dead) {
     b.active = false; b.state = 'wait'; b.x = b.homeX; b.y = b.homeY; b.vx = b.vy = 0; b.hurtT = 0;
-    G.lock = null; G.prize=null; Sfx.music(G.lvl.theme);
+    G.lock = null; G.prize=null; resetFinale(b); Sfx.music(G.lvl.theme);
   }
   G.cam = clamp(G.player.x - VW * 0.4, 0, G.lvl.w * T - VW);
   G.mode = 'play';
@@ -577,7 +595,7 @@ function updBoss(e, dt) {
   if (!e.active) {
     if (G.mode === 'play' && p.x > e.ax1 + T * 1.5) {
       e.active = true; G.lock = e.ax1; e.state = 'intro'; e.timer = 1.4;
-      Sfx.music('boss'); Sfx.play('roar'); Sfx.speak(BOSS_TEXT[e.kind][0]);
+      Sfx.music('boss'); Sfx.play('roar'); Sfx.speak(hintText(BOSS_TEXT[e.kind][0]));
     }
     return;
   }
@@ -592,6 +610,7 @@ function updBoss(e, dt) {
   const minX = e.ax1 + T * 0.5, maxX = e.ax2 - e.w - 4;
   const pcx = p.x + p.w / 2, ecx = e.x + e.w / 2;
 
+  if (FINALES[e.kind]) { updFinale(e, dt, minX, maxX); return; }
   if(G.lvl.def.world>=9){updateNewBoss(e,dt,minX,maxX)} else if (e.kind === 'dino' || e.kind === 'robo' || e.kind === 'knight' || e.kind === 'police') {
     if (e.state === 'intro') { e.timer -= dt; e.face = pcx < ecx ? -1 : 1; if (e.timer <= 0) { e.state = 'walk'; e.timer = 2.4; } }
     else {
@@ -688,6 +707,7 @@ function updBoss(e, dt) {
 
 function damageBoss(e, d, stomp) {
   if (e.state === 'dead') return;
+  if (d < 1 && FINALES[e.kind]) return; // hier zählt nur die Aufgabe
   e.hp -= d;
   if (stomp) { e.hurtT = 1.2; Sfx.play('bossHit'); G.shake = 0.25; }
   else e.flashT = 0.07;
@@ -695,7 +715,7 @@ function damageBoss(e, d, stomp) {
 }
 
 function defeatBoss(e) {
-  G.prize=null;e.hp = 0; e.state = 'dead'; e.deadT = 0;
+  G.prize=null;resetFinale(e);e.hp = 0; e.state = 'dead'; e.deadT = 0;
   Sfx.play('boom'); G.shake = 0.6;
   Sfx.speak(BOSS_TEXT[e.kind][1]);
   G.shots = [];
@@ -710,7 +730,7 @@ function defeatBoss(e) {
     Sfx.play('gate');
     G.lock = null;
     Sfx.music(G.lvl.theme);
-    const st = spawn({ type: 'star', x: Math.floor((e.ax1 + e.ax2) / 2 / T), y: 8, idx: e.idx });
+    const st = spawn({ type: 'star', x: Math.floor((e.ax1 + e.ax2) / 2 / T), y: e.kind === 'candy' ? 5 : 8, idx: e.idx });
     G.ents.push(st);
     burst(st.x + 17, st.y + 17, 20, ['#ffeb3b', '#fff'], { kind: 'star' });
   }, 1600);
@@ -724,11 +744,12 @@ function updShots(dt) {
     s.vy += s.g * dt; s.x += s.vx * dt; s.y += s.vy * dt;
     const c = tileAt(Math.floor(s.x / T), Math.floor((s.y + s.r * 0.6) / T));
     if (isSolidChar(c) || c === 'P') {
-      if (s.kind === 'slime') { s.splat = 0.6; s.vx = s.vy = 0; }
+      if (foeShotLands(s)) s.life = 0;
+      else if (s.kind === 'slime') { s.splat = 0.6; s.vx = s.vy = 0; }
       else { s.life = 0; burst(s.x, s.y, 8, { snow: ['#fff', '#dff1fb'], ink: ['#311b92', '#5e35b1'], bolt: ['#ffeb3b', '#fff'], flask: ['#76ff03', '#b2ff59', '#e0f2f1'], bag: ['#8d6e63', '#ffd54f'] }[s.kind] || ['#ff9800', '#ffeb3b'], { up: 120 }); }
       continue;
     }
-    if (G.mode === 'play' && overlap(p, { x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2 }, 4)) { hurtPlayer(s.x); }
+    if (G.mode === 'play' && overlap(p, { x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2 }, s.kind === 'banana' ? -10 : 4) && !foeShotHits(s)) { hurtPlayer(s.x); }
   }
   G.shots = G.shots.filter(s => s.life > 0 && s.y < LH * T + 60);
 }
@@ -773,12 +794,15 @@ function updEntity(e, dt) {
     case 'task': case 'secret': case 'potion': collectAction(e);break;
     case 'walker': case 'spiky': updWalker(e, dt); break;
     case 'flyer': updFlyer(e, dt); break;
+    case 'foe': updFoe(e, dt); break;
+    case 'peel': case 'puddle': updTrap(e, dt); break;
     case 'jumper': updJumper(e, dt); break;
     case 'fire': enemyContact(e); break;
     case 'meteors': updMeteors(e, dt); break;
     case 'meteor': updMeteor(e, dt); break;
     case 'boss': updBoss(e, dt); break;
     case 'coin':
+      if (wears('gold')) pullCoin(e, p, dt);
       if (overlap(p, e)) { e.dead = true; addCoins(1); burst(e.x + e.w / 2, e.y + e.h / 2, 5, '#fff59d', { kind: 'star', size: 5, max: 120 }); }
       break;
     case 'star':
@@ -796,7 +820,7 @@ function updEntity(e, dt) {
       if (e.rise <= 0 && overlap(p, e)) {
         e.dead = true;
         if (e.item === 'heart') {
-          if (p.hearts < 3) { p.hearts++; Sfx.play('heart'); Sfx.speak('Ein Herz!'); } else addCoins(5, e.x, e.y);
+          if (p.hearts < maxHearts()) { p.hearts++; Sfx.play('heart'); Sfx.speak('Ein Herz!'); } else addCoins(5, e.x, e.y);
         } else {
           if (RANK[e.item] >= RANK[p.power]) p.power = e.item;
           Sfx.play('power');
@@ -814,7 +838,7 @@ function updEntity(e, dt) {
       break;
     case 'check':
       if (!e.active && overlap(p, e)) {
-        e.active = true; G.fails=0; refreshAssist(); G.check = { x: e.x, y: e.y + e.h }; p.hearts = 3;
+        e.active = true; G.fails=0; refreshAssist(); G.check = { x: e.x, y: e.y + e.h }; p.hearts = maxHearts(); p.lavaUsed = false;
         Sfx.play('check'); floatText(e.x + 20, e.y - 8, 'Zwischenziel!', '#c8f7c5'); burst(e.x + 20, e.y + 10, 14, ['#ffeb3b', '#fff', '#81c784'], { kind: 'star' });
       }
       break;
@@ -984,7 +1008,7 @@ function drawGame(c) {
   c.save(); c.translate(-cam, 0);
   drawShadows(c, cam);drawQuest(c,cam,t);
   const vis = (e, m = 120) => e.x + e.w > cam - m && e.x < cam + VW + m;
-  const order = ['goal', 'check', 'sign', 'spring', 'mplat', 'laser', 'coin', 'star', 'item', 'fire', 'urchin', 'jumper', 'walker', 'spiky', 'flyer', 'jelly', 'boss', 'meteor'];
+  const order = ['goal', 'check', 'sign', 'spring', 'mplat', 'laser', 'coin', 'star', 'item', 'peel', 'puddle', 'waggon', 'foe', 'fire', 'urchin', 'jumper', 'walker', 'spiky', 'flyer', 'jelly', 'boss', 'meteor'];
   for (const type of order) {
     for (const e of G.ents) {
       if (e.type !== type || !vis(e, type === 'goal' ? 300 : 120)) continue;
@@ -997,6 +1021,9 @@ function drawGame(c) {
         case 'coin': drawCoin(c, e.x + e.w / 2, e.y + e.h / 2, t, e.sx); break;
         case 'star': if (e.had) c.globalAlpha = 0.55; drawStarItem(c, e, theme, t); c.globalAlpha = 1; break;
         case 'item': drawItem(c, e, t); break;
+        case 'peel': case 'puddle': drawTrap(c, e, t); break;
+        case 'waggon': drawWaggon(c, e, t); break;
+        case 'foe': drawFoe(c, e, t); break;
         case 'fire': drawFire(c, e, t); break;
         case 'jumper': drawJumper(c, e, t, theme); break;
         case 'laser': drawLaser(c, e, t); break;
@@ -1031,6 +1058,7 @@ function drawGame(c) {
     else { circle(c, d.x, d.y, d.r, d.foam ? '#b9f6ca' : '#4fc3f7'); circle(c, d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.4, '#e1f5fe'); }
   }
   for (const s of G.shots) {
+    if (drawFoeShot(c, s, t)) continue;
     if (s.kind === 'fire') { flame(c, s.x, s.y + s.r, s.r * 2.2, s.r * 3, t, s.x); circle(c, s.x, s.y + 2, s.r * 0.6, '#ffeb3b'); }
     else if (s.kind === 'snow') { circle(c, s.x, s.y, s.r, '#fff'); circle(c, s.x + 3, s.y + 3, s.r * 0.6, '#dcefff'); }
     else if (s.kind === 'ink') { circle(c, s.x, s.y, s.r, '#311b92'); circle(c, s.x - 4, s.y - 4, 4, '#5e35b1'); circle(c, s.x - s.vx * 0.06, s.y - s.vy * 0.06, s.r * 0.7, 'rgba(49,27,146,0.5)'); }

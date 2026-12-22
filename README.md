@@ -1,4 +1,4 @@
-# Super Noah 2.0 – Die 15 Lichter des Leuchtturms
+# Super Noah 2.1 – Die 15 Lichter des Leuchtturms
 
 Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rücken eines Langhalses, im Bauch eines Schiffswracks und hoch über den Wolken. In jeder der **15 Welten** wartet ein Licht. Wer in allen **75 Levels** die drei Schätze findet, bringt **225 Schätze** nach Hause.
 
@@ -6,11 +6,22 @@ Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rüc
 
 **English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels, play solo or share a keyboard with a friend. Download the HTML file above and open it in your browser to play offline. No installation or account is required.
 
-![Titelbild von Super Noah 2.0](docs/screenshots/titel-2.png)
+![Titelbild von Super Noah](docs/screenshots/titel-2.png)
+
+## Neu in 2.1
+
+- **Kostüme mit Fähigkeiten** – Der Astronaut schwebt, der Roboter springt in der Luft ein zweites Mal, der Dino zerstampft Steine. Jedes kaufbare Kostüm kann etwas anderes. Der Kleiderschrank liest die Fähigkeit vor.
+- **Sechs neue Gegner** – In den Welten 10 bis 15 warten Krabben, Bohr-Roboter, werfende Affen, schüchterne Geister, federnde Gummibären und Gewitterwolken, auf denen man mitfahren kann.
+- **Drei neue Finales** – Der T-Rex fängt Früchte mit dem Maul, die Geisterlok fährt durch die Arena und König Karamell bekommt eine Torte zum Klettern.
+- **Sechs eigene Melodien** für die Welten 10 bis 15.
+
+![Die Geisterlok im Finale von Level 13-5](docs/screenshots/geisterlok-2.png)
+
+Spielstände aus 2.0 gelten weiter.
 
 ## Spielen
 
-Öffne die heruntergeladene HTML-Datei per Doppelklick im Browser. Falls du das gesamte Projekt als ZIP heruntergeladen hast, entpacke es zuerst und öffne dann [index.html](index.html). Wähle **Spielen → Neues Spiel**, gib einen Namen ein und drücke auf der Karte **Los!** Für unterwegs reicht die einzelne Datei [Super-Noah-2.0.html](dist/Super-Noah-2.0.html). Beide Fassungen laufen ohne Installation und Internet.
+Öffne die heruntergeladene HTML-Datei per Doppelklick im Browser. Falls du das gesamte Projekt als ZIP heruntergeladen hast, entpacke es zuerst und öffne dann [index.html](index.html). Wähle **Spielen → Neues Spiel**, gib einen Namen ein und drücke auf der Karte **Los!** Für unterwegs reicht die einzelne Datei [Super-Noah-2.1.html](dist/Super-Noah-2.1.html). Beide Fassungen laufen ohne Installation und Internet.
 
 Die Pfeile am Kartenrand blättern durch fünf Seiten mit je drei Welten. Auch verschlossene Level kannst du dir auf der Karte ansehen. Mit dem Zurück-Pfeil rechts unten springst du zum ersten offenen, noch nicht abgeschlossenen Level. Ein Zieleinlauf schaltet das nächste Level frei. Fehlende Schätze kannst du später holen.
 
@@ -60,7 +71,7 @@ Zwei Erkundungen führen in jede Welt ein. Im dritten Level fährt, reitet oder 
 |---|---|
 | ![Noah auf der Drehleiter](docs/screenshots/drehleiter-2.png) | ![Noah im Segelboot](docs/screenshots/segelboot-2.png) |
 | **Baustelle · 11-3** | **Süßigkeitenland · 14-5** |
-| ![Der Bagger räumt mit X Steine weg](docs/screenshots/baustelle-2.png) | ![König Karamell und die Erdbeere](docs/screenshots/karamell-2.png) |
+| ![Der Bagger räumt mit X Steine weg](docs/screenshots/baustelle-2.png) | ![Die Torte von König Karamell](docs/screenshots/karamell-2.png) |
 
 <details>
 <summary>Die zehn weiteren Welten in Bildern</summary>
@@ -97,6 +108,7 @@ Das Spiel verwendet klassisches JavaScript, Canvas und Web Audio. Die Grafiken e
 
 - [data.js](js/data.js) enthält Physik, Kostüme, Level-Bausteine und die übernommenen Strecken. [adventures.js](js/adventures.js) legt die Reihenfolge aller 75 Level, Fahrten, Aufträge und Finales fest.
 - [game.js](js/game.js) steuert Bewegung, Gegner und Kamera. [quest.js](js/quest.js) enthält Aufträge, Helfer, Geheimzimmer, Karte und Zuhause.
+- [foes.js](js/foes.js) enthält die Fähigkeiten der Kostüme, die Gegner der Welten 10 bis 15 und die drei neuen Finales.
 - [scenery.js](js/scenery.js) zeichnet die Landschaften, das Schiffswrack, Fahrzeuge und weitere Motive. Die drei Render-Dateien liefern Figuren, Gegenstände und Effekte. [fx.js](js/fx.js) ergänzt Licht und Übergänge.
 - [ui.js](js/ui.js), [save.js](js/save.js) und [audio.js](js/audio.js) betreuen Menüs, Spielstände und Ton.
 

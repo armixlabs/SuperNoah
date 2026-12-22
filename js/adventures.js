@@ -19,7 +19,7 @@ const CHAPTERS = [
     'Der hungrige T-Rex',
     '🥭',
     'Der Wind hat die 15 Lichter vom Leuchtturm geweht. Hilf den Dinos bei der Suche!',
-    'Sammle die Früchte für den T-Rex!',
+    'Nimm eine Frucht und wirf sie {throw} in das offene Maul!',
     'Der T-Rex zeigt uns den Weg zur Stadt!',
   ],
   [
@@ -139,7 +139,7 @@ const CHAPTERS = [
     'Die Geisterlok',
     '🎫',
     'Die Geisterlok hat den Fahrplan verloren.',
-    'Sammle die Fahrkarten und bleib in Bewegung!',
+    'Spring auf die Waggons und schnapp dir die Fahrkarten!',
     'Alle einsteigen ins Land der Süßigkeiten!',
   ],
   [
@@ -149,7 +149,7 @@ const CHAPTERS = [
     'König Karamell',
     '🍓',
     'Die Geburtstagstorte ist noch nicht fertig. Die Erdbeeren fehlen!',
-    'Finde die Erdbeeren für den König!',
+    'Sammle Erdbeeren, bau die Torte und kletter hinauf!',
     'Eine Regenbogenbrücke führt in den Himmel.',
   ],
   [
@@ -439,9 +439,46 @@ function expedition(world, n, name, route, hint) {
         L.check(end + 1, 11);
         L.boss(end + 4, end + 27, end + 17, world === 2 ? 4 : world === 4 ? 6 : 11);
       }
+      if (boss && world === 12) for (const x of [4, 16]) L.plat(end + 4 + x, 8, 3);
+      if (boss && world === 13) L.plat(end + 6, 8, 3);
+      if (world >= 9) addFoes(L, world, n, parts);
       L.goal(end + (boss ? 32 : 11), 11);
     },
   };
+}
+// Die Welten 10 bis 15 haben je einen eigenen Gegner.
+const FOES = { 9: 'crab', 10: 'drill', 11: 'monkey', 12: 'ghost', 13: 'gummy', 14: 'cloud' };
+const FOE_TIPS = {
+  crab: 'Eine Krabbe! Sie flitzt los und macht dann Pause. Spring ihr auf den Rücken!',
+  drill: 'Der Bohr-Roboter schickt Wellen über den Boden. Hüpf darüber!',
+  monkey: 'Der Affe wirft Bananen. Fang sie auf! Auf den Schalen rutschst du aus.',
+  ghost: 'Der Geist ist schüchtern. Er kommt nur, wenn du wegschaust!',
+  gummy: 'Ein Gummibär! Spring auf seinen Bauch und flieg ganz hoch.',
+  cloud: 'Auf der Wolke kannst du mitfliegen. Wenn sie blinkt, kommt unten ein Blitz!',
+};
+// Sucht in jedem zweiten Abschnitt einen freien Platz auf festem Boden (Wolken brauchen mehr Platz, daher überall).
+function addFoes(L, world, n, parts) {
+  const kind = FOES[world], side = kind === 'cloud' ? 2 : 1, top = kind === 'cloud' ? 6 : 9;
+  const free = (x) => {
+    for (let i = x - side; i <= x + side; i++) {
+      if (L.grid[12][i] !== 'G') return false;
+      for (let y = top; y < 12; y++) if (L.grid[y][i] !== '.') return false;
+    }
+    return !L.ents.some((e) => e.type !== 'coin' && e.y >= top && Math.abs(e.x - x) <= side + 1);
+  };
+  let first = true;
+  parts.forEach((code, i) => {
+    if (i % 2 === 0 && (kind !== 'cloud' || i === 0)) return;
+    const x0 = 10 + i * 14;
+    for (const a of [8, 9, 7, 10, 6, 5, 4]) {
+      if (!free(x0 + a)) continue;
+      const sign = [4, 5, 3].map((d) => x0 + a - d).find((x) => L.grid[12][x] === 'G' && L.grid[11][x] === '.' && !L.ents.some((e) => Math.abs(e.x - x) < 2 && e.y > 8 && e.type !== 'coin'));
+      L.e('foe', x0 + a, kind === 'cloud' ? 8 : 11, { kind, tip: first && n === 1 && !sign });
+      if (first && n === 1 && sign) L.sign(sign, 11, FOE_TIPS[kind]);
+      first = false;
+      break;
+    }
+  });
 }
 const FLIGHT = [2, 4, 6, 7, 14];
 function rideLevel(world) {

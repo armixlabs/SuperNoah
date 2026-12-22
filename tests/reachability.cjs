@@ -6,7 +6,7 @@ const run = new Function(
   'console',
   'process',
   'const window={addEventListener(){}}, document={...window,getElementById(){return {...window,getContext(){},classList:{add(){},remove(){},toggle(){}},style:{}}}},UI={onLevelStart(){},touchOn(){return false}},Sfx={play(){},speak(){},music(){}},Store={current(){}};' +
-    ['data', 'adventures', 'render', 'render2', 'render3', 'game', 'fx', 'scenery', 'quest']
+    ['data', 'adventures', 'render', 'render2', 'render3', 'game', 'fx', 'scenery', 'quest', 'foes']
       .map((f) => fs.readFileSync('js/' + f + '.js', 'utf8'))
       .join('\n') +
     '\n(' +
