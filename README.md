@@ -1,14 +1,32 @@
-# Super Noah 2.1 – Die 15 Lichter des Leuchtturms
+# Super Noah 3.0 – Die 15 Lichter des Leuchtturms
 
 Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rücken eines Langhalses, im Bauch eines Schiffswracks und hoch über den Wolken. In jeder der **15 Welten** wartet ein Licht. Wer in allen **75 Levels** die drei Schätze findet, bringt **225 Schätze** nach Hause.
 
-[**Super Noah 2.0 herunterladen**](https://github.com/armixlabs/SuperNoah/releases/download/v2.0.0/Super-Noah-2.0.html) · [Versionshinweise](https://github.com/armixlabs/SuperNoah/releases/tag/v2.0.0)
+[**Super Noah 3.0 herunterladen**](https://github.com/armixlabs/SuperNoah/releases/download/v3.0.0/Super-Noah-3.0.html) · [Versionshinweise](https://github.com/armixlabs/SuperNoah/releases/tag/v3.0.0)
 
-**English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels, play solo or share a keyboard with a friend. Download the HTML file above and open it in your browser to play offline. No installation or account is required.
+**English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels in 2D or 3D, play solo or share a keyboard with a friend. Download the HTML file above and open it in your browser to play offline. No installation or account is required.
 
 ![Titelbild von Super Noah](docs/screenshots/titel-2.png)
 
-## Neu in 2.1
+## Neu in 3.0: der 3D-Modus
+
+Alle 75 Level lassen sich jetzt in 2D **oder** in 3D spielen. Der Knopf **2D / 3D** auf der Landkarte schaltet um, bevor du ein Level betrittst. Sterne, Schätze und Münzen zählen in beiden Modi für denselben Spielstand.
+
+![Noah läuft in 3D durch das Dino-Tal](docs/screenshots/3d-dino-tal.jpg)
+
+![Der Schalter 2D / 3D neben Los! auf der Landkarte](docs/screenshots/3d-karte.jpg)
+
+In 3D läuft Noah auch nach hinten und nach vorn. Er weicht Gegnern seitlich aus und sammelt Münzen quer über den Weg. Der Ring unter seinen Füßen zeigt, wo er landet. Im Finale weist ein gelber Pfeil am Ring zur nächsten Aufgabe.
+
+| Eis-Land · 4-2 | Ritterburg · 7-1 |
+|---|---|
+| ![Eis-Land in 3D](docs/screenshots/3d-eis-land.jpg) | ![Ritterburg in 3D](docs/screenshots/3d-ritterburg.jpg) |
+| **Süßigkeitenland · 14-2** | **Finale im Dino-Tal · 1-5** |
+| ![Süßigkeitenland in 3D](docs/screenshots/3d-suessigkeitenland.jpg) | ![Der T-Rex in 3D](docs/screenshots/3d-trex.jpg) |
+
+Der 3D-Modus braucht einen Browser mit WebGL 2. Fehlt es, bleibt das Spiel bei 2D und sagt Bescheid. Auf langsameren Geräten nimmt das Spiel Schatten und Unschärfe von selbst zurück. Geheimzimmer und Zuhause bleiben in 2D.
+
+## Weitere Neuerungen
 
 - **Kostüme mit Fähigkeiten** – Jedes kaufbare Kostüm kann etwas anderes. Die Liste steht unter [Kostüme](#kostüme).
 - **Sechs neue Gegner** – Jede der Welten 10 bis 15 hat einen eigenen. Wie man mit ihnen umgeht, steht unter [Neue Gegner](#neue-gegner).
@@ -21,7 +39,7 @@ Spielstände aus 2.0 gelten weiter.
 
 ## Spielen
 
-Öffne die heruntergeladene HTML-Datei per Doppelklick im Browser. Falls du das gesamte Projekt als ZIP heruntergeladen hast, entpacke es zuerst und öffne dann [index.html](index.html). Wähle **Spielen → Neues Spiel**, gib einen Namen ein und drücke auf der Karte **Los!** Für unterwegs reicht die einzelne Datei [Super-Noah-2.1.html](dist/Super-Noah-2.1.html). Beide Fassungen laufen ohne Installation und Internet.
+Öffne die heruntergeladene HTML-Datei per Doppelklick im Browser. Falls du das gesamte Projekt als ZIP heruntergeladen hast, entpacke es zuerst und öffne dann [index.html](index.html). Wähle **Spielen → Neues Spiel**, gib einen Namen ein und drücke auf der Karte **Los!** Für unterwegs reicht die einzelne Datei [Super-Noah-3.0.html](dist/Super-Noah-3.0.html). Beide Fassungen laufen ohne Installation und Internet.
 
 Die Pfeile am Kartenrand blättern durch fünf Seiten mit je drei Welten. Auch verschlossene Level kannst du dir auf der Karte ansehen. Mit dem Zurück-Pfeil rechts unten springst du zum ersten offenen, noch nicht abgeschlossenen Level. Ein Zieleinlauf schaltet das nächste Level frei. Fehlende Schätze kannst du später holen.
 
@@ -36,9 +54,17 @@ Auf Handy und Tablet im Querformat spielen. Falls das Gerät lokale HTML-Dateien
 | Werkzeug, Fahrzeugfunktion oder Werfen | X | Blauer Knopf | X |
 | Pause | P oder Esc | ⏸ | Start |
 
+**Im 3D-Modus**
+
+| Aktion | Tastatur | Touch | Gamepad |
+|---|---|---|---|
+| Laufen in alle Richtungen | W A S D oder Pfeiltasten | Runder Knüppel | Stick |
+| Springen, steigen, schwimmen | Leertaste | Roter Pfeil | A |
+| Werkzeug, Werfen oder Flitzen | E oder X | Blauer Knopf | X |
+
 - Längeres Drücken lässt Noah höher springen. Halte die Taste im Wasser, beim Fliegen und auf Leitern gedrückt, um aufzusteigen.
 - An einer Fahne füllen sich die Herzen wieder auf. Nach zwei Fehlversuchen im selben Abschnitt kannst du den **Helfer** einschalten. Der Stern schützt Noah und hilft über Lücken.
-- Unter **Einstellungen → Zweiter Spieler** kannst du zu zweit an einer Tastatur spielen. Eine Person bewegt Noah mit den Pfeiltasten. Die andere fliegt mit **W A S D** als Stern, sammelt Münzen und gibt Noah bei Berührung einen Schutzschild.
+- Unter **Einstellungen → Zweiter Spieler** kannst du zu zweit an einer Tastatur spielen. Eine Person bewegt Noah mit den Pfeiltasten. Die andere fliegt mit **W A S D** als Stern, auch in 3D, sammelt Münzen und gibt Noah bei Berührung einen Schutzschild.
 - Die Sprachausgabe liest Schilder und Tipps vor, sofern eine passende Stimme auf dem Gerät verfügbar ist. Geräusche, Musik, Vorlesen und Touch-Knöpfe lassen sich einzeln einstellen.
 
 ## Die Reise
@@ -138,6 +164,8 @@ Das Spiel verwendet klassisches JavaScript, Canvas und Web Audio. Die Grafiken e
 - [data.js](js/data.js) enthält Physik, Kostüme, Level-Bausteine und die übernommenen Strecken. [adventures.js](js/adventures.js) legt die Reihenfolge aller 75 Level, Fahrten, Aufträge und Finales fest.
 - [game.js](js/game.js) steuert Bewegung, Gegner und Kamera. [quest.js](js/quest.js) enthält Aufträge, Helfer, Geheimzimmer, Karte und Zuhause.
 - [foes.js](js/foes.js) enthält die Fähigkeiten der Kostüme, die Gegner der Welten 10 bis 15 und die drei neuen Finales.
+- [d3-logic.js](js/d3-logic.js) ergänzt die Spielregeln um die Tiefe, [d3-models.js](js/d3-models.js) baut Figuren und Kulissen, [d3-view.js](js/d3-view.js) zeichnet sie und liest die 3D-Steuerung. Beide Modi nutzen dieselben Leveldaten.
+- [three.min.js](js/three.min.js) ist ein verkleinertes Bündel von [three.js](https://threejs.org) aus [three-entry.js](scripts/three-entry.js). Es wird erst geladen, wenn jemand 3D einschaltet.
 - [scenery.js](js/scenery.js) zeichnet die Landschaften, das Schiffswrack, Fahrzeuge und weitere Motive. Die drei Render-Dateien liefern Figuren, Gegenstände und Effekte. [fx.js](js/fx.js) ergänzt Licht und Übergänge.
 - [ui.js](js/ui.js), [save.js](js/save.js) und [audio.js](js/audio.js) betreuen Menüs, Spielstände und Ton.
 
@@ -146,11 +174,12 @@ Mit Node.js im Projektordner lassen sich die Tests und der Export ohne zusätzli
 ```sh
 node tests/game.cjs
 node tests/reachability.cjs
+node tests/d3.cjs
 node scripts/offline.cjs
 ```
 
-Der erste Test prüft unter anderem die 225 Schätze, alle Finales, Freischaltungen, Spezialaktionen, Kostüme, Gegner und die Übernahme alter Spielstände. Er setzt Noah dafür gezielt an Testpositionen. Der zweite sucht mit der Bewegungsphysik Wege über Schätze und Pflichtaufgaben bis zum Ziel oder zur Arena. Er lässt Gegner aus und behandelt die zerbrechlichen Hindernisse in 5-2 und 11-3 als geöffnet. Der erste Test prüft das Durchbrechen separat. Das letzte Kommando erneuert die einzelne HTML-Datei in `dist`.
+Der erste Test prüft unter anderem die 225 Schätze, alle Finales, Freischaltungen, Spezialaktionen, Kostüme, Gegner und die Übernahme alter Spielstände. Er setzt Noah dafür gezielt an Testpositionen. Der zweite sucht mit der Bewegungsphysik Wege über Schätze und Pflichtaufgaben bis zum Ziel oder zur Arena. Er lässt Gegner aus und behandelt die zerbrechlichen Hindernisse in 5-2 und 11-3 als geöffnet. Der erste Test prüft das Durchbrechen separat. Der dritte prüft in 3D alle Level, Schätze und Finales sowie die Rückkehr zu 2D. Mit `node tests/d3.cjs wege` sucht er zusätzlich Wege durch die Level. Das letzte Kommando erneuert die einzelne HTML-Datei in `dist`.
 
 ## Lizenz
 
-Super Noah ist ein eigenständiges Spiel von ARMIX Labs und steht unter der [MIT-Lizenz](LICENSE).
+Super Noah ist ein eigenständiges Spiel von ARMIX Labs und steht unter der [MIT-Lizenz](LICENSE). Der 3D-Modus verwendet [three.js](https://github.com/mrdoob/three.js), ebenfalls MIT-Lizenz.
