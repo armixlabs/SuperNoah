@@ -45,7 +45,7 @@ const D3LOOK = [
 const D3View = (() => {
   let R = null, scene, cam, M, sun, hemi, sky, ring, blob, arrow, noah, noahKey = '', ride = null, canvas3, post = null, mats = {};
   let level = null, statics = null, pools = {}, ents = new Map(), chapterW = 0, shown = false, last = 0, theta = 0, yaw = 0.62, focus = null, dist = 14, hintT = 0, sig = '';
-  let quality = 3, slow = 0, fast = 0, fixed = false, size = '', V, Q1, E1, S1, M1, C1, lights = [];
+  let quality = 3, slow = 0, fast = 0, fixed = false, size = '', V, Q1, E1, S1, M1;
   const UP_ROT = Math.PI / 2, YAW = 0.62;
 
   /* ---------- Kurve ---------- */
@@ -285,7 +285,7 @@ const D3View = (() => {
     R = new THREE.WebGLRenderer({ canvas: canvas3, antialias: false, powerPreference: 'high-performance' });
     R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = true;
     scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(36, VW / VH, 0.5, 260);
-    V = new THREE.Vector3(); Q1 = new THREE.Quaternion(); E1 = new THREE.Euler(); S1 = new THREE.Vector3(); M1 = new THREE.Matrix4(); C1 = new THREE.Color();
+    V = new THREE.Vector3(); Q1 = new THREE.Quaternion(); E1 = new THREE.Euler(); S1 = new THREE.Vector3(); M1 = new THREE.Matrix4();
     planeGeo = new THREE.PlaneGeometry(1, 1);
     M = d3Models(); for (const k of ['', '~']) rim(M.mat[k]);
     const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.34; pm.dispose();
@@ -377,7 +377,6 @@ const D3View = (() => {
     M.joint(g, 'flame', 0, 0.4, 0, [['k', '!ff9a2e', 0, -0.7, 0, 0.9, 1.8, 0.9, Math.PI], ['k', '!fff0a0', 0, -0.5, 0, 0.5, 1.2, 0.5, Math.PI]]);
     g.userData.anim = (t, e) => { const f = g.userData.j.flame; f.visible = e.anim > 0.6; f.scale.y = 1 + Math.sin(t * 40) * 0.2; }; return g;
   }
-  function across(parts) { return parts; }
   function make(e) {
     const theme = G.lvl.theme, half = d3Half((e.x + e.w / 2) / T);
     switch (e.type) {
@@ -598,7 +597,7 @@ const D3View = (() => {
     focus.u += (u - focus.u) * k(7); const dy = y - focus.v; focus.v += dy * k(p.onGround || Math.abs(dy) > 2.4 || swim ? 5 : 1.6); focus.zz = (focus.zz ?? zz) + (zz - (focus.zz ?? zz)) * k(5); dist += (want - dist) * k(1.8);
     bend(focus.u, focus.v, focus.zz, V); focus.x = V.x; focus.z = V.z;
     // Steht eine Wand im Weg, schwenkt die Kamera zur Seite
-    const blocked = a => { for (let q = 1.2; q < 11; q += 0.7) { const uu = px - Math.sin(a) * q * 0.9, zq = z + Math.cos(a) * q * 0.9, yy = py + 0.8 + q * 0.43; if (Math.abs(zq) > d3Half(uu)) break; if (yy > 13.5) break; D3.z = zq; const hit = isSolidChar(tileAt(Math.floor(uu), Math.floor(14 - yy))); D3.z = null; if (hit) return true; } return false; };
+    const blocked = a => { for (let q = 1.2; q < 11; q += 0.7) { const uu = px - Math.sin(a) * q * 0.9, zq = z + Math.cos(a) * q * 0.9, yy = py + 0.8 + q * 0.43; if (Math.abs(zq) > d3Half(uu)) break; if (yy > 13.5) break; D3.z = zq; const hit = !D3.glass.includes(Math.floor(uu)) && isSolidChar(tileAt(Math.floor(uu), Math.floor(14 - yy))); D3.z = null; if (hit) return true; } return false; };
     yaw += ((!blocked(YAW) ? YAW : !blocked(0.3) ? 0.3 : 0) - yaw) * k(2.6);
     const pitch = arena ? 0.46 : 0.43, fx = Math.sin(yaw), fz = -Math.cos(yaw), c = Math.cos(theta), s = Math.sin(theta), dx = fx * c - fz * s, dz = fx * s + fz * c;
     const sh = G.shake > 0 ? Math.min(1, G.shake * 3) * 0.22 : 0;
@@ -663,7 +662,7 @@ const D3View = (() => {
     const [sx, sy] = screen(px, py + 0.7, p.z || 0); if (FX.fade > 0) { FX.fadeX = clamp(sx, 0, VW); FX.fadeY = clamp(sy, 0, VH); }
     overlay(c, px, py);
     // Langsame Geräte: Bildqualität schrittweise senken
-    if (!fixed && G.mode === 'play' && dt < 0.1 && !document.hidden) { dt > 0.027 ? slow++ : slow = Math.max(0, slow - 0.6); if (slow > 45 && quality > 0) { quality--; slow = 0; } }
+    if (!fixed && G.mode === 'play' && dt < 0.1 && !document.hidden) { dt > 0.038 ? slow++ : slow = Math.max(0, slow - 0.6); if (slow > 45 && quality > 0) { quality--; slow = 0; } }
     else if (!fixed && G.mode === 'play' && dt >= 0.1 && ++fast > 14 && quality > 0) { quality--; fast = 0; }
   }
   function endFrame() { if (!shown && canvas3) { canvas3.style.display = 'none'; canvas.style.background = ''; } shown = false; }

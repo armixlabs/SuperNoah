@@ -20,8 +20,8 @@ const UI = (() => {
     $('mapBar').classList.toggle('hidden', mode !== 'map');
     $('btnGo').classList.toggle('hidden', mode !== 'map');
     $('btnMode').classList.toggle('hidden', mode !== 'map');
-    $('stick').classList.toggle('hidden', !D3.on);
-    document.querySelector('.tleft').classList.toggle('hidden', D3.on);
+    $('stick').classList.toggle('hidden', !D3.want);
+    document.querySelector('.tleft').classList.toggle('hidden', D3.want);
   }
 
   let toastTimer = null;

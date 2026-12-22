@@ -406,12 +406,12 @@ function drawMap(c, t, save, sel, token) {
   for (let i = 0; i < 5; i++) dot(61 + i * 21, 530, 5, i === page ? '#ffcd3f' : '#69658a');
   text(
     'Level ' + l.id + '   ·   ' + (active(sel) ? ['Entdecken', 'Abenteuer', CHAPTERS[l.world][0], 'Auftrag', 'Finale'][sel % 5] : '🔒 Noch verschlossen'),
-    470,
+    405,
     496,
     17,
     '#ffda56',
   );
-  text(l.name, 470, 533, 25);
+  text(l.name, 405, 533, 25);
 }
 const DECOR = ['🌻 Sonnenblumen', '🎸 Gitarre', '🧸 Teddybär', '🛋️ Sofa', '🪴 Palme'];
 function enterHouse() {
