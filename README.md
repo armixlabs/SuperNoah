@@ -10,8 +10,8 @@ Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rüc
 
 ## Neu in 2.1
 
-- **Kostüme mit Fähigkeiten** – Der Astronaut schwebt, der Roboter springt in der Luft ein zweites Mal, der Dino zerstampft Steine. Jedes kaufbare Kostüm kann etwas anderes. Der Kleiderschrank liest die Fähigkeit vor.
-- **Sechs neue Gegner** – In den Welten 10 bis 15 warten Krabben, Bohr-Roboter, werfende Affen, schüchterne Geister, federnde Gummibären und Gewitterwolken, auf denen man mitfahren kann.
+- **Kostüme mit Fähigkeiten** – Jedes kaufbare Kostüm kann etwas anderes. Die Liste steht unter [Kostüme](#kostüme).
+- **Sechs neue Gegner** – Jede der Welten 10 bis 15 hat einen eigenen. Wie man mit ihnen umgeht, steht unter [Neue Gegner](#neue-gegner).
 - **Drei neue Finales** – Der T-Rex fängt Früchte mit dem Maul, die Geisterlok fährt durch die Arena und König Karamell bekommt eine Torte zum Klettern.
 - **Sechs eigene Melodien** für die Welten 10 bis 15.
 
@@ -33,7 +33,7 @@ Auf Handy und Tablet im Querformat spielen. Falls das Gerät lokale HTML-Dateien
 |---|---|---|---|
 | Bewegen | ← und → | Pfeile | Steuerkreuz oder Stick |
 | Springen, steigen, schwimmen | Leertaste oder ↑ | Roter Pfeil | A |
-| Werkzeug oder Fahrzeugfunktion | X | Blauer Knopf | X |
+| Werkzeug, Fahrzeugfunktion oder Werfen | X | Blauer Knopf | X |
 | Pause | P oder Esc | ⏸ | Start |
 
 - Längeres Drücken lässt Noah höher springen. Halte die Taste im Wasser, beim Fliegen und auf Leitern gedrückt, um aufzusteigen.
@@ -43,7 +43,7 @@ Auf Handy und Tablet im Querformat spielen. Falls das Gerät lokale HTML-Dateien
 
 ## Die Reise
 
-Zwei Erkundungen führen in jede Welt ein. Im dritten Level fährt, reitet oder fliegt Noah. Im vierten erledigt er einen Auftrag. Im Finale helfen ihm passende Gegenstände. Der T-Rex hat Hunger, die Krake steckt in Seilen fest und König Karamell braucht Erdbeeren.
+Zwei Erkundungen führen in jede Welt ein. Im dritten Level fährt, reitet oder fliegt Noah. Im vierten erledigt er einen Auftrag. Im Finale helfen ihm passende Gegenstände. Den T-Rex fütterst du, wenn er das Maul aufreißt. Die Krake steckt in Seilen fest. Bei der Geisterlok springst du auf die Waggons, und für König Karamell baust du mit Erdbeeren eine Torte.
 
 | Nr. | Welt | Unterwegs mit | Auftrag im vierten Level | Finale |
 |---|---|---|---|---|
@@ -90,11 +90,40 @@ Zwei Erkundungen führen in jede Welt ein. Im dritten Level fährt, reitet oder 
 
 </details>
 
+## Neue Gegner
+
+| Welt | Gegner | So geht es |
+|---|---|---|
+| 10 · Pirateninsel | Krabbe | Sie flitzt los und macht dann Pause. Spring ihr auf den Rücken. |
+| 11 · Baustelle | Bohr-Roboter | Er schickt Wellen über den Boden. Hüpf darüber. |
+| 12 · Dschungel | Affe | Er wirft Bananen. Gefangene Bananen bringen Münzen, auf den Schalen rutschst du aus. |
+| 13 · Eisenbahn | Geist | Er kommt nur näher, wenn du wegschaust. |
+| 14 · Süßigkeitenland | Gummibär | Sein Bauch federt dich hoch in die Luft. |
+| 15 · Wolken-Königreich | Gewitterwolke | Oben fliegst du mit. Wenn sie blinkt, schlägt unten ein Blitz ein. |
+
 ## Zuhause
 
 Auf der Karte führt **Zuhause** zum Leuchtturm. Lauf nach rechts zum Aquarium, zum Schatzregal und zur Garage. Jedes abgeschlossene dritte Level bringt einen neuen Begleiter oder ein Fahrzeug in die Garage. Mit den Münzen kannst du das Haus einrichten oder im Kleiderschrank Kostüme kaufen.
 
 ![Schatzregal und Garage bei vollständiger Sammlung](docs/screenshots/garage-2.png)
+
+### Kostüme
+
+| Kostüm | Münzen | Fähigkeit |
+|---|---|---|
+| Feuerwehr | – | Der Klassiker zum Start |
+| Astronaut | 80 | Schwebt, solange du die Sprungtaste hältst |
+| Dino | 120 | Zerstampft Steine von oben |
+| Eis | 150 | Rutscht nicht auf Eis |
+| Lava | 180 | Übersteht heiße Lava, einmal je Fahne |
+| Taucher | 200 | Schwimmt schneller |
+| Ritter | 220 | Hat vier Herzen |
+| Roboter | 250 | Springt in der Luft noch einmal |
+| Forscher | 260 | Ein Pfeil zeigt zum Schatz |
+| Polizei | 300 | Wird beim Laufen immer schneller |
+| Gold | 500 | Zieht Münzen an |
+
+Der Kleiderschrank zeigt die Fähigkeit und liest sie vor.
 
 ## Spielstände mitnehmen
 
@@ -120,7 +149,7 @@ node tests/reachability.cjs
 node scripts/offline.cjs
 ```
 
-Der erste Test prüft unter anderem die 225 Schätze, alle Finales, Freischaltungen, Spezialaktionen und die Übernahme alter Spielstände. Er setzt Noah dafür gezielt an Testpositionen. Der zweite sucht mit der Bewegungsphysik Wege über Schätze und Pflichtaufgaben bis zum Ziel oder zur Arena. Er lässt Gegner aus und behandelt die zerbrechlichen Hindernisse in 5-2 und 11-3 als geöffnet. Der erste Test prüft das Durchbrechen separat. Das letzte Kommando erneuert die einzelne HTML-Datei in `dist`.
+Der erste Test prüft unter anderem die 225 Schätze, alle Finales, Freischaltungen, Spezialaktionen, Kostüme, Gegner und die Übernahme alter Spielstände. Er setzt Noah dafür gezielt an Testpositionen. Der zweite sucht mit der Bewegungsphysik Wege über Schätze und Pflichtaufgaben bis zum Ziel oder zur Arena. Er lässt Gegner aus und behandelt die zerbrechlichen Hindernisse in 5-2 und 11-3 als geöffnet. Der erste Test prüft das Durchbrechen separat. Das letzte Kommando erneuert die einzelne HTML-Datei in `dist`.
 
 ## Lizenz
 
