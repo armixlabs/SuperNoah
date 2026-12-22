@@ -19,6 +19,9 @@ const UI = (() => {
     $('touch').classList.toggle('hidden', mode !== 'play' || !touchOn());
     $('mapBar').classList.toggle('hidden', mode !== 'map');
     $('btnGo').classList.toggle('hidden', mode !== 'map');
+    $('btnMode').classList.toggle('hidden', mode !== 'map');
+    $('stick').classList.toggle('hidden', !D3.on);
+    document.querySelector('.tleft').classList.toggle('hidden', D3.on);
   }
 
   let toastTimer = null;
@@ -81,13 +84,23 @@ const UI = (() => {
     $('btnGo').classList.toggle('preview', locked);
     $('btnGo').textContent = locked ? '↩ Zu ' + LEVELS[firstUnfinished(s)].id : '▶ Los!';
   }
-  function startSelected() {
-    if (G.mode !== 'map') return;
+  /* ---------- 2D oder 3D ---------- */
+  function setMode(on, say) {
+    if (on && !d3Able()) { on = false; toast('3D geht auf diesem Gerät leider nicht. In 2D kannst du alles spielen.', 4500); }
+    settings.mode3d = D3.want = on; Store.saveSettings(settings);
+    $('btnMode').classList.toggle('d3', on); $('btnMode').setAttribute('aria-pressed', on);
+    if (say) Sfx.speak(on ? 'Drei D! Jetzt kannst du in alle Richtungen laufen.' : 'Zwei D!');
+    if (on) d3Load().catch(() => { setMode(false); toast('3D konnte nicht geladen werden. Weiter geht es in 2D.', 4500); });
+  }
+  let starting = false;
+  async function startSelected() {
+    if (G.mode !== 'map' || starting) return;
     if (!Store.isUnlocked(Store.current(), G.mapSel)) {
       selectMapLevel(firstUnfinished(Store.current()));
       return;
     }
     Sfx.play('select');
+    if (D3.want && !window.THREE) { starting = true; toast('3D wird geladen …'); try { await d3Load(); } catch (e) { setMode(false); } starting = false; if (G.mode !== 'map') return; }
     show(null); startLevel(G.mapSel);
   }
   function onLevelStart() { hideExtras(); show(null); setHud('play'); }
@@ -305,6 +318,7 @@ const UI = (() => {
     on('btnMapSettings', () => { G.mode = 'menu'; openSettings('map'); });
     on('btnHome', goTitle);
     on('btnGo', startSelected);
+    on('btnMode', () => { Sfx.play('select'); setMode(!D3.want, true); });
 
     on('btnPause', pause);
     on('btnResume', resume);
@@ -344,6 +358,7 @@ const UI = (() => {
   function boot() {
     wire();
     applySettings();
+    if (settings.mode3d) setMode(true);
     bootGame();
     goTitle();
   }

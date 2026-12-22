@@ -91,7 +91,8 @@ function tileAt(tx, ty) {
   if (tx < 0 || tx >= G.lvl.w) return 'G';
   return G.lvl.grid[ty][tx];
 }
-const overlap = (a, b, s = 0) => a.x + s < b.x + b.w && a.x + a.w - s > b.x && a.y + s < b.y + b.h && a.y + a.h - s > b.y;
+let depthTest = null; // Der 3D-Modus prüft hier zusätzlich die Tiefe (siehe d3-logic.js)
+const overlap = (a, b, s = 0) => a.x + s < b.x + b.w && a.x + a.w - s > b.x && a.y + s < b.y + b.h && a.y + a.h - s > b.y && (!depthTest || depthTest(a, b));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rand = (a, b) => a + Math.random() * (b - a);
 

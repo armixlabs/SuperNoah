@@ -13,6 +13,7 @@
 </head>
 <body>
 <div id="app">
+  <canvas id="game3d" aria-hidden="true"></canvas>
   <canvas id="game" width="960" height="560"></canvas>
 
   <!-- Während des Spiels -->
@@ -20,6 +21,7 @@
     <button id="btnPause" class="iconbtn" aria-label="Pause">⏸</button>
   </div>
   <div id="touch" class="hidden">
+    <div id="stick" class="tpad hidden" role="group" aria-label="laufen"><i></i></div>
     <div class="tpad tleft">
       <button data-act="left" aria-label="links">◀</button>
       <button data-act="right" aria-label="rechts">▶</button>
@@ -42,6 +44,7 @@
     <button id="btnMapSettings" class="iconbtn sm" aria-label="Einstellungen">⚙️</button>
     <button id="btnHome" class="iconbtn sm" aria-label="Hauptmenü">🏠</button>
   </div>
+  <button id="btnMode" class="hidden" aria-label="Zwischen 2D und 3D wechseln"><span>2D</span><span>3D</span></button>
   <button id="btnGo" class="hidden big go">▶ Los!</button>
 
   <div id="houseBar" class="hidden"><button id="leaveHouse">🗺️ Karte</button><button id="decorate">🛋 Einrichten</button></div>
@@ -125,6 +128,7 @@
           <p><kbd>←</kbd> <kbd>→</kbd> laufen</p>
           <p><kbd>Leertaste</kbd> oder <kbd>↑</kbd> springen<br><small>Länger drücken = höher springen</small></p>
           <p><kbd>X</kbd> Werkzeug benutzen</p>
+          <p><b>Im 3D-Modus:</b> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeile laufen in alle Richtungen, <kbd>E</kbd> Werkzeug oder Flitzen</p>
           <p><kbd>P</kbd> oder <kbd>Esc</kbd> Pause</p>
         </div>
         <div>
@@ -134,6 +138,7 @@
         </div>
         <div>
           <h3>⭐ Tipps</h3>
+          <p>🧊 Auf der Landkarte schaltest du unten zwischen 2D und 3D um.</p>
           <p>In jedem Level gibt es 3 Schätze, zum Beispiel 🥚 Dino-Eier, 🐱 Kätzchen oder 🐧 Pinguin-Babys.</p>
           <p>🌊 Im Meer schwimmst du: Springen gedrückt halten!</p>
           <p>🪖 Der Helm schützt dich einmal. 💦 Mit der Spritze löschst du Feuer.</p>
@@ -214,6 +219,9 @@
 <script src="js/scenery.js"></script>
 <script src="js/quest.js"></script>
 <script src="js/foes.js"></script>
+<script src="js/d3-logic.js"></script>
+<script src="js/d3-models.js"></script>
+<script src="js/d3-view.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>
