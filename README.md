@@ -6,7 +6,7 @@ Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rüc
 
 **English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels in 2D or 3D, play solo or share a keyboard with a friend. Download the HTML file above and open it in your browser to play offline. No installation or account is required.
 
-![Titelbild von Super Noah](docs/screenshots/titel-2.png)
+![Noah und der T-Rex im 3D-Modus von Super Noah 3.0](docs/screenshots/titel-3d.jpg)
 
 ## Neu in 3.0: der 3D-Modus
 
