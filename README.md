@@ -2,9 +2,9 @@
 
 Ein Sturm hat die Lichter des Leuchtturms verstreut. Noah sucht sie auf dem Rücken eines Langhalses, im Bauch eines Schiffswracks und hoch über den Wolken. In jeder der **15 Welten** wartet ein Licht. Wer in allen **75 Levels** die drei Schätze findet, bringt **225 Schätze** nach Hause.
 
-[**Super Noah 3.0 herunterladen**](https://github.com/armixlabs/SuperNoah/blob/main/dist/Super-Noah-3.0.html) – auf der Seite oben rechts auf das Download-Symbol klicken
+[**Super Noah 3.0 herunterladen**](https://github.com/armixlabs/SuperNoah/releases/download/v3.0.0/Super-Noah-3.0.html) · [Versionshinweise](https://github.com/armixlabs/SuperNoah/releases/tag/v3.0.0)
 
-**English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels in 2D or 3D, play solo or share a keyboard with a friend. Open the link above, click the download icon at the top right and open the file in your browser to play offline. No installation or account is required.
+**English** · Super Noah is a German-language platform game for kids. Explore 15 worlds and 75 levels in 2D or 3D, play solo or share a keyboard with a friend. Download the HTML file above and open it in your browser to play offline. No installation or account is required.
 
 ![Titelbild von Super Noah](docs/screenshots/titel-2.png)
 
